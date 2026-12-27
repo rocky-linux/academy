@@ -1,0 +1,3 @@
+# Generated videos, voice models and Python environment (tools/videos/build.sh)
+/build/
+__pycache__/

@@ -924,7 +924,7 @@ The file name is truncated by `bunzip2` and the extension `.bz2` is removed.
 <br/>
 <br/>
 
-[Next Chapter](./.html)
+[Next Chapter](./10-boot.html)
 
 </div>
 </div>

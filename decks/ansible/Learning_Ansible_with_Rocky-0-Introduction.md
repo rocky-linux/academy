@@ -60,11 +60,11 @@ Using the exercises throughout these chapters, will help you gain a comfort leve
 
 [Ansible deployments with Ansistrano](Learning_Ansible_with_Rocky-5-Ansible_deployments_with_ansistrano.html)
 
-[Large scale infrastructure](ansible/Learning_Ansible_with_Rocky-6-Ansible_Large_scale_infrastructure.html)
+[Large scale infrastructure](Learning_Ansible_with_Rocky-6-Ansible_Large_scale_infrastructure.html)
 
-[Working with filters](ansible/Learning_Ansible_with_Rocky-7-Ansible_Working_with_filter)
+[Working with filters](Learning_Ansible_with_Rocky-7-Ansible_Working_with_filters.html)
 
-[Management server optimizations](ansible/Learning_Ansible_with_Rocky-8-Ansible_Management_server_optimizations.html)
+[Management server optimizations](Learning_Ansible_with_Rocky-8-Ansible_Management_server_optimizations.html)
 
 </div>
 </div>

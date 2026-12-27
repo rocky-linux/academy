@@ -474,7 +474,7 @@ You must replace priority with one of the following keywords (or a number):
 <br/>
 <br/>
 
-[Next Chapter](./.html)
+[Next Chapter](./11-tasks.html)
 
 </div>
 </div>
