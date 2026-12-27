@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install what is missing, then create a training video from a scenario.
-#   ./tools/videos/build.sh scenario/admin_guide/01-presentation.md [--scene N] [--voice NAME] [--jobs N]
+#   ./tools/videos/build.sh scenario/admin_guide/01-presentation-1-history.md [--scene N] [--voice NAME] [--jobs N]
 set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)

@@ -31,5 +31,5 @@ The decks can also become training videos, created automatically with a syntheti
 Each video is driven by a Markdown scenario, see [scenario/README.md](scenario/README.md):
 
 ```bash
-./tools/videos/build.sh scenario/admin_guide/01-presentation.md
+./tools/videos/build.sh scenario/admin_guide/01-presentation-1-history.md
 ```

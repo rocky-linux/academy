@@ -38,6 +38,7 @@ TYPING, TYPING_MAX = 0.05, 1.8                  # seconds per character typed in
 TERMINAL_COLUMNS, TERMINAL_ROWS = 96, 14        # beyond this, the text would be too small to be read
 PROMPT = re.compile(r"(?:\[[^\]]*\][#$]|[#$]|shell >) (?=\S)")
 SUBTITLE_MAX = 84                               # characters, i.e. two lines
+MAX_MINUTES = 15
 
 
 class ScenarioError(Exception):
@@ -458,6 +459,8 @@ def main():
         speak(scene, voice, header)
     del voice                                       # frees the memory of the voice model
     total = sum(scene["duration"] for scene in chosen)
+    if total > MAX_MINUTES * 60:
+        raise ScenarioError(f"{path.name}: {total / 60:.1f} minutes of video, the limit is {MAX_MINUTES}: split the scenario in two")
     print(f"==> Images: {total / 60:.1f} minutes of video", flush=True)
     clips = film_all(scenes, header, numbers, arguments.jobs)
 

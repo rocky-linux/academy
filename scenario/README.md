@@ -1,7 +1,7 @@
 # Video scenarios
 
 A scenario is a Markdown file that drives the automatic creation of a training video, with a synthetic English voice.
-This folder mirrors `decks/`: `scenario/admin_guide/01-presentation.md` is the video version of
+This folder mirrors `decks/`: `scenario/admin_guide/01-presentation-1-history.md` is the first part of the video version of
 `decks/admin_guide/01-presentation.md`.
 
 Decks are written to be *read* with a trainer in the room; a video needs a narration and lighter screens.
@@ -10,20 +10,20 @@ That is why the scenario is a separate file, which reuses the screenshots and di
 ## Create a video
 
 ```bash
-./tools/videos/build.sh scenario/admin_guide/01-presentation.md
+./tools/videos/build.sh scenario/admin_guide/01-presentation-1-history.md
 ```
 
 The first run installs what is missing (see below). The result is in `build/videos/admin_guide/`:
 
 | File | Content |
 |---|---|
-| `01-presentation.mp4` | the video, 1920 × 1080, 30 frames per second, H.264 and AAC |
-| `01-presentation.srt` | the subtitles |
-| `01-presentation.txt` | the description, with timed chapters and credits, ready for a video platform |
+| `01-presentation-1-history.mp4` | the video, 1920 × 1080, 30 frames per second, H.264 and AAC |
+| `01-presentation-1-history.srt` | the subtitles |
+| `01-presentation-1-history.txt` | the description, with timed chapters and credits, ready for a video platform |
 
 | Option | Role |
 |---|---|
-| `--scene 4` | build only scene 4 (`01-presentation-scene4.mp4`), to check a change quickly |
+| `--scene 4` | build only scene 4 (`01-presentation-1-history-scene4.mp4`), to check a change quickly |
 | `--voice am_michael` | try another voice than the one of the scenario |
 | `--jobs 2` | number of scenes filmed at the same time, about 1 GB of memory each; by default 1 to 4, according to the free memory |
 
@@ -141,6 +141,8 @@ The last paragraph gives the answer: it comes after 4 seconds of silence, and li
 
 ## Writing tips
 
+* A video lasts 15 minutes at most, the script refuses a longer one. Split the chapter in two scenarios, `NN-name-1-topic.md` and
+  `NN-name-2-topic.md`, between two topics, with an `end` scene in the first and a `cover` scene in the second.
 * Stay close to the deck: same order, same points, same vocabulary. Only correct what is proven wrong, with the smallest
   change, and add nothing the deck does not say.
 * Write for the ear: short sentences, one idea each. Do not read the screen word for word.
