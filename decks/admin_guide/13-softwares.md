@@ -126,8 +126,8 @@ rpm -qf /path/to/file
 | Option           | Description                                                                                    |
 |------------------|------------------------------------------------------------------------------------------------|
 | `-a`             | Lists all packages installed on the system.                                                    |
-| `-i __package__` | Displays the package information.                                                              |
-| `-l __package__` | Lists the files contained in the package.                                                      |
+| `-i package` | Displays the package information.                                                              |
+| `-l package` | Lists the files contained in the package.                                                      |
 | `-f`             | Shows the name of the package containing the specified file.                                   |
 | `--last`         | The list of packages is given by installation date (the last installed packages appear first). |
 
@@ -164,7 +164,7 @@ iwl6050-firmware-41.28.5.1-101.el8.1.noarch   Mon 24 May 2021 02:33:59 PM CEST
 <i class="fa fa-up-right-from-square"></i> Example: list the installation history of the kernel:
 
 ```bash
-sudo rpm -qa --last kernel
+sudo rpm -q --last kernel
 kernel-4.18.0-305.el8.x86_64                  Tue 25 May 2021 06:04:56 AM CEST
 kernel-4.18.0-240.22.1.el8.x86_64             Mon 24 May 2021 02:33:35 PM CEST
 ```
@@ -345,6 +345,14 @@ Removing unused dependencies:
 
 ---
 
+### `dnf` command
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
+
 The `dnf list` command lists all the packages installed on the system and present in the repository. It accepts several parameters:
 
 | Parameter   | Description                                                                |
@@ -354,6 +362,16 @@ The `dnf list` command lists all the packages installed on the system and presen
 | `updates`   |	Lists packages that can be upgraded.                                       |
 | `obsoletes` |	Lists the packages made obsolete by higher versions available.             |
 | `recent`    |	Lists the latest packages added to the repository.                         |
+
+---
+
+### `dnf` command
+
+<style scoped>
+code {
+  font-size: 0.5em;
+}
+</style>
 
 The `dnf info` command, as you might expect, provides detailed information about a package:
 
@@ -374,7 +392,13 @@ URL          : http://www.firewalld.org
 License      : GPLv2+
 Description  : firewalld is a firewall service daemon that provides a dynamic customizable
              : firewall with a D-Bus interface.
+```
 
+---
+
+### `dnf` command
+
+```bash
 Available Packages
 Name         : firewalld
 Version      : 0.9.3
@@ -390,7 +414,15 @@ Description  : firewalld is a firewall service daemon that provides a dynamic cu
              : firewall with a D-Bus interface.
 ```
 
+---
+
+### `dnf` command
+
 Sometimes you only know the executable you want to use but not the package that contains it, in this case you can use the command `dnf provides */package_name` which will search the database for you for the desired match.
+
+---
+
+### `dnf` command
 
 Example of a search for the `semanage` command:
 
@@ -409,6 +441,10 @@ Filename    : /usr/sbin/semanage
 Filename    : /usr/share/bash-completion/completions/semanage
 ```
 
+---
+
+### `dnf` command
+
 The `dnf autoremove` command does not need any parameters. Dnf takes care of searching for candidate packages for removal.
 
 ```bash
@@ -419,6 +455,8 @@ Nothing to do.
 Complete!
 ```
 
+---
+
 ### Other useful `dnf` options
 
 | Option                     | Description                                      |
@@ -427,6 +465,10 @@ Complete!
 | `grouplist`                | Lists available package collections.             |
 | `clean`                    | Removes temporary files.                         |
 
+---
+
+### Other useful `dnf` options
+
 The `dnf repolist` command lists the repositories configured on the system. By default, it lists only the enabled repositories but can be used with these parameters:
 
 | Parameter    | Description                       |
@@ -434,6 +476,10 @@ The `dnf repolist` command lists the repositories configured on the system. By d
 | `--all`      | Lists all the repositories.       |
 | `--enabled`  | Default                           |
 | `--disabled` | Lists only disabled repositories. |
+
+---
+
+### Other useful `dnf` options
 
 Example:
 
@@ -448,6 +494,10 @@ extras                                                   Rocky Linux 8 - Extras
 powertools                                               Rocky Linux 8 - PowerTools
 rockyrpi                                                 Rocky Linux 8 - Rasperry Pi
 ```
+
+---
+
+### Other useful `dnf` options
 
 And an excerpt of the command with the `--all` flag.
 
@@ -471,6 +521,10 @@ epel-modular-source                                 Extra Packages for Enterpris
 ...
 ```
 
+---
+
+### Other useful `dnf` options
+
 And below is an excerpt from the list of disabled repositories.
 
 ```bash
@@ -491,6 +545,16 @@ epel-testing                            Extra Packages for Enterprise Linux 8 - 
 
 Using the `-v` option enhances the list with a lot of additional information. Below you can see part of the result of the command.
 
+---
+
+### Other useful `dnf` options
+
+<style scoped>
+code {
+  font-size: 0.55em;
+}
+</style>
+
 ```bash
 dnf repolist -v
 
@@ -510,11 +574,31 @@ Repo-filename      : /etc/yum.repos.d/Rocky-PowerTools.repo
 ...
 ```
 
-!!! info "Using Groups"
+---
 
-    Groups are a collection of a set of packages (you can think of them as a virtual packages) that logically groups a set of applications to accomplish a purpose (a desktop environment, a server, development tools, etc.).
+### Other useful `dnf` options
+
+<div class="info">
+
+<i class="fa info-icon fa-circle-info fa-pull-left fa-2x"></i>
+
+**Using Groups**
+
+Groups are a collection of a set of packages (you can think of them as a virtual packages) that logically groups a set of applications to accomplish a purpose (a desktop environment, a server, development tools, etc.).
+
+</div>
 
 The `dnf grouplist` command lists all available groups.
+
+---
+
+### Other useful `dnf` options
+
+<style scoped>
+code {
+  font-size: 0.5em;
+}
+</style>
 
 ```bash
 dnf grouplist
@@ -541,6 +625,16 @@ Available Groups:
    Xfce
 ```
 
+---
+
+### Other useful `dnf` options
+
+<style scoped>
+code {
+  font-size: 0.55em;
+}
+</style>
+
 The `dnf groupinstall` command allows you to install one of these groups.
 
 ```bash
@@ -559,6 +653,10 @@ Transaction Summary
 Is this ok [y/N]:
 ```
 
+---
+
+### Other useful `dnf` options
+
 Note that it is good practice to enclose the group name in double quotes as without the command it will only execute correctly if the group name does not contain spaces.
 
 So a `dnf groupinstall Network Servers` produces the following error.
@@ -571,9 +669,17 @@ Module or Group 'Servers' is not available.
 Error: Nothing to do.
 ```
 
+---
+
+### Other useful `dnf` options
+
 The corresponding command to remove a group is `dnf groupremove "name group"`.
 
 The `dnf clean` command cleans all caches and temporary files created by `dnf`. It can be used with the following parameters.
+
+---
+
+### Other useful `dnf` options
 
 | Parameters         | Description                                                   |
 |--------------------|---------------------------------------------------------------|
@@ -583,6 +689,7 @@ The `dnf clean` command cleans all caches and temporary files created by `dnf`. 
 | `metadata`         | Removes all the repositories metadata.                        |
 | `packages`         | Removes any cached packages.                                  |
 
+---
 
 ### How DNF works
 
@@ -598,6 +705,10 @@ Example:
 
 Each `.repo` file consists of at least the following information, one directive per line.
 
+---
+
+### How DNF works
+
 Example:
 
 ```
@@ -612,13 +723,23 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-rockyofficial # GPG public key path
 
 By default, the `enabled` directive is absent which means that the repository is enabled. To disable a repository, you must specify the `enabled=0` directive.
 
+---
+
 ## DNF modules
 
 Modules were introduced in Rocky Linux 8 by the upstream. In order to use modules, the AppStream repository must exist and be enabled.
 
-!!! hint "Package Confusion"
+<div class="tip">
 
-    The creation of module streams in the AppStream repository caused a lot of people confusion. Since modules are packaged within a stream (see our examples below), a particular package would show up in our RPMs, but if an attempt was made to install it without enabling the module, nothing would happen. Remember to look at modules if you attempt to install a package and it fails to find it.
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
+
+**Package Confusion**
+
+The creation of module streams in the AppStream repository caused a lot of people confusion. Since modules are packaged within a stream (see our examples below), a particular package would show up in our RPMs, but if an attempt was made to install it without enabling the module, nothing would happen. Remember to look at modules if you attempt to install a package and it fails to find it.
+
+</div>
+
+---
 
 ### What are modules
 
@@ -626,7 +747,13 @@ Modules come from the AppStream repository and contain both streams and profiles
 
 * **module streams:** A module stream can be thought of as a separate repository within the AppStream repository that contains different application versions. These module repositories contain the application RPMs, dependencies, and documentation for that particular stream. An example of a module stream in Rocky Linux 8 would be `postgresql`. If you install `postgresql` using the standard `sudo dnf install postgresql` you will get version 10. However, using modules, you can instead install versions 9.6, 12 or 13.
 
+---
+
+### What are modules
+
 * **module profiles:** What a module profile does is take into consideration the use case for the module stream when installing the package. Applying a profile adjusts the package RPMs, dependencies and documentation to account for the module's use. Using the same `postgresql` stream in our example, you can apply a profile of either "server" or "client". Obviously, you do not need the same packages installed on your system if you are just going to use `postgresql` as a client to access a server.
+
+---
 
 ### Listing modules
 
@@ -642,6 +769,10 @@ This will give you a long list of the available modules and the profiles that ca
 dnf module list postgresql
 ```
 
+---
+
+### Listing modules
+
 This will give you output that looks like this:
 
 ```
@@ -655,6 +786,8 @@ postgresql                 13                     client, server [d]            
 
 Notice in the listing the "[d]". This means that this is the default. It shows that the default version is 10 and that regardless of which version you choose, if you do not specify a profile, then the server profile will be the profile used, as it is the default as well.
 
+---
+
 ### Enabling Modules
 
 Using our example `postgresql` package, let's say that we want to enable version 12. To do this, you simply use the following:
@@ -664,6 +797,10 @@ dnf module enable postgresql:12
 ```
 
 Here the enable command requires the module name followed by a ":" and the stream name.
+
+---
+
+### Enabling Modules
 
 To verify that you have enabled `postgresql` module stream version 12, use your list command again which should show you the following output:
 
@@ -678,6 +815,8 @@ postgresql                 13                     client, server [d]            
 
 Here we can see the "[e]" for "enabled" next to stream 12, so we know that version 12 is enabled.
 
+---
+
 ### Installing packages from the module stream
 
 Now that our module stream is enabled, the next step is to install `postgresql`, the client application for the postgresql server. This can be achieved by running the following command:
@@ -685,6 +824,10 @@ Now that our module stream is enabled, the next step is to install `postgresql`,
 ```
 dnf install postgresql
 ```
+
+---
+
+### Installing packages from the module stream
 
 Which should give you this output:
 
@@ -707,6 +850,8 @@ Is this ok [y/N]:
 
 After approving by typing "y" you installed the application.
 
+---
+
 ### Installing packages from module stream profiles
 
 It's also possible to directly install packages without even having to enable the module stream! In this example, let's assume that we only want the client profile applied to our installation. To do this, we simply enter this command:
@@ -714,6 +859,10 @@ It's also possible to directly install packages without even having to enable th
 ```
 dnf install postgresql:12/client
 ```
+
+---
+
+### Installing packages from module stream profiles
 
 Which should give you this output:
 
@@ -739,7 +888,13 @@ Installed size: 6.1 M
 Is this ok [y/N]:
 ```
 
+---
+
+### Installing packages from module stream profiles
+
 Answering "y" to the prompt will install everything you need to use postgresql version 12 as a client.
+
+---
 
 ### Module Removal and Reset or Switch-To
 
@@ -751,11 +906,19 @@ dnf remove postgresql
 
 This will display similar output as the install procedure above, except it will be removing the package and all of its dependencies. Answer "y" to the prompt and hit enter to uninstall `postgresql`.
 
+---
+
+### Module Removal and Reset or Switch-To
+
 Once this step is complete, you can issue the reset command for the module using:
 
 ```
 dnf module reset postgresql
 ```
+
+---
+
+### Module Removal and Reset or Switch-To
 
 Which will give you output like this:
 
@@ -775,6 +938,10 @@ Transaction Summary
 Is this ok [y/N]:
 ```
 
+---
+
+### Module Removal and Reset or Switch-To
+
 Answering "y" to the prompt will then reset `postgresql` back to the default stream with the stream that we had enabled (12 in our example) no longer enabled:
 
 ```
@@ -788,11 +955,17 @@ postgresql                 13                     client, server [d]            
 
 Now you can use the default.
 
+---
+
+### Module Removal and Reset or Switch-To
+
 You can also use the switch-to sub-command to switch from one enabled stream to another. Using this method not only switches to the new stream, but installs the needed packages (either downgrade or upgrade) without a separate step. To use this method to enable `postgresql` stream version 13 and use the "client" profile, you would use:
 
 ```
 dnf module switch-to postgresql:13/client
 ```
+
+---
 
 ### Disable a module stream
 
@@ -803,6 +976,10 @@ To disable the module streams for `postgresql` simply do:
 ```
 dnf module disable postgresql
 ```
+
+---
+
+### Disable a module stream
 
 And if you list out the `postgresql` modules again, you will see the following showing all `postgresql` module versions disabled:
 
@@ -815,13 +992,21 @@ postgresql                 12 [x]                   client, server [d]          
 postgresql                 13 [x]                   client, server [d]                PostgreSQL server and client module
 ```
 
+---
+
 ## The EPEL repository
 
 ### What is EPEL and how is it used?
 
 **EPEL** (**E**xtra **P**ackages for **E**nterprise **L**inux) is an open-source and free community-based repository maintained by the [EPEL Fedora Special Interest Group](https://docs.fedoraproject.org/en-US/epel/) that provides a set of additional packages for RHEL (and CentOS, Rocky Linux, and others) from the Fedora sources.
 
+---
+
+### What is EPEL and how is it used?
+
 It provides packages that are not included in the official RHEL repositories. These are not included because they are not considered necessary in an enterprise environment or deemed outside the scope of RHEL. We must not forget that RHEL is an enterprise class distribution, and desktop utilities or other specialized software may not be a priority for an enterprise project.
+
+---
 
 ### Installation
 
@@ -838,6 +1023,16 @@ Then:
 ```bash
 dnf install epel-release
 ```
+
+---
+
+### Installation
+
+<style scoped>
+code {
+  font-size: 0.5em;
+}
+</style>
 
 Once installed you can check that the package has been installed correctly with the command `dnf info`.
 
@@ -860,6 +1055,10 @@ Description  : This package contains the Extra Packages for Enterprise Linux
              : (EPEL) repository GPG key as well as configuration for yum.
 ```
 
+---
+
+### Installation
+
 The package, as you can see from the package description above, does not contain executables, libraries, etc... but only the configuration files and GPG keys for setting up the repository.
 
 Another way to verify the correct installation is to query the rpm database.
@@ -869,11 +1068,19 @@ rpm -qa | grep epel
 epel-release-8-14.el8.noarch
 ```
 
+---
+
+### Installation
+
 Now you need to run an update to let `dnf` recognize the repository. You will be asked to accept the GPG keys of the repositories. Clearly, you have to answer YES in order to use them.
 
 ```bash
 dnf update
 ```
+
+---
+
+### Installation
 
 Once the update is complete you can check that the repository has been configured correctly with the `dnf repolist` command which should now list the new repositories.
 
@@ -886,6 +1093,10 @@ epel-modular       Extra Packages for Enterprise Linux Modular 8 - aarch64
 ...
 ```
 
+---
+
+### Installation
+
 The repository configuration files are located in `/etc/yum.repos.d/`.
 
 ```
@@ -897,6 +1108,10 @@ ll /etc/yum.repos.d/ | grep epel
 ```
 
 And below we can see the contents of the file `epel.repo`.
+
+---
+
+### Installation
 
 ```bash
 [epel]
@@ -919,7 +1134,13 @@ metalink=https://mirrors.fedoraproject.org/metalink?repo=epel-debug-$releasever&
 enabled=0
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-8
 gpgcheck=1
+```
 
+---
+
+### Installation
+
+```bash
 [epel-source]
 name=Extra Packages for Enterprise Linux $releasever - $basearch - Source
 # It is much more secure to use the metalink, but if you wish to use a local mirror
@@ -931,6 +1152,8 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-8
 gpgcheck=1
 ```
 
+---
+
 ### Using EPEL
 
 At this point, once configured, we are ready to install the packages from EPEL. To start, we can list the packages available in the repository with the command:
@@ -938,6 +1161,10 @@ At this point, once configured, we are ready to install the packages from EPEL. 
 ```bash
 dnf --disablerepo="*" --enablerepo="epel" list available
 ```
+
+---
+
+### Using EPEL
 
 And an excerpt of the command
 
@@ -959,11 +1186,29 @@ CCfits-devel.aarch64                                              2.5-14.el8    
 ...
 ```
 
+---
+
+### Using EPEL
+
 From the command we can see that to install from EPEL we must force **dnf** to query the requested repository with the options `--disablerepo` and `--enablerepo`, this is because otherwise a match found in other optional repositories (RPM Fusion, REMI, ELRepo, etc.) could be newer and therefore have priority. These options are not necessary if you have only installed EPEL as an optional repository because the packages in the repository will never be available in the official ones. At least in the same version!
 
-!!! attention "Support consideration"
+---
 
-    One aspect to consider regarding support (updates, bug fixes, security patches) is that EPEL packages have no official support from RHEL and technically their life could last the space of a development of Fedora (six months) and then disappear. This is a remote possibility but one to consider.
+### Using EPEL
+
+<div class="warning">
+
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+**Support consideration**
+
+One aspect to consider regarding support (updates, bug fixes, security patches) is that EPEL packages have no official support from RHEL and technically their life could last the space of a development of Fedora (six months) and then disappear. This is a remote possibility but one to consider.
+
+</div>
+
+---
+
+### Using EPEL
 
 So, to install a package from the EPEL repositories you would use:
 
@@ -986,17 +1231,25 @@ Installed size: 214 k
 Is this ok [y/N]:
 ```
 
+---
+
 ### Conclusion
 
 EPEL is not an official repository for RHEL, but it can be useful for administrators and developers who work with RHEL or derivatives and need some utilities prepared for RHEL from a source they can feel confident about.
+
+---
 
 ## DNF Plugins
 
 The `dnf-plugins-core` package adds plugins to `dnf` that will be useful for managing your repositories.
 
-!!! NOTE
+<div class="note">
 
-    See more informations here: https://dnf-plugins-core.readthedocs.io/en/latest/index.html
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+See more information here: https://dnf-plugins-core.readthedocs.io/en/latest/index.html
+
+</div>
 
 Install the package on your system:
 
@@ -1004,7 +1257,13 @@ Install the package on your system:
 dnf install dnf-plugins-core
 ```
 
+---
+
+## DNF Plugins
+
 Not all plugins will be presented here but you can refer to the package documentation for a complete list of plugins and detailed information.
+
+---
 
 ### `config-manager` plugin
 
@@ -1024,6 +1283,10 @@ dnf config-manager --add-repo https://packages.centreon.com/ui/native/rpm-standa
 dnf config-manager --add-repo https://repo.rocky.lan/repo
 ```
 
+---
+
+### `config-manager` plugin
+
 * Enable or disable one or more repos:
 
 ```
@@ -1037,6 +1300,8 @@ dnf config-manager --set-disabled epel centreon
 dnf config-manager --save --setopt=*.proxy=http://proxy.rocky.lan:3128/
 ```
 
+---
+
 ### `copr` plugin
 
 `copr` is an automatic rpm forge, providing a repo with built packages.
@@ -1046,6 +1311,8 @@ dnf config-manager --save --setopt=*.proxy=http://proxy.rocky.lan:3128/
 ```
 copr enable xxxx
 ```
+
+---
 
 ### `download` plugin
 
@@ -1067,6 +1334,8 @@ Or if you want to also download the dependencies:
 dnf download --resolv --alldeps ansible
 ```
 
+---
+
 ### `needs-restarting` plugin
 
 After running a `dnf update`, the running processes will continue to run but with the old binaries. In order to take into account the code changes and especially the security updates, they have to be restarted.
@@ -1077,6 +1346,10 @@ The `needs-restarting` plugin will allow you to detect processes that are in thi
 dnf needs-restarting [-u] [-r] [-s]
 ```
 
+---
+
+### `needs-restarting` plugin
+
 | Options | Description                                                                  |
 | --------| --------------------------------------------------------------------------- |
 | `-u`     | Only consider processes belonging to the running user.                       |
@@ -1084,15 +1357,21 @@ dnf needs-restarting [-u] [-r] [-s]
 | `-s`     | to check if services need restarting.                                  |
 | `-s -r` | to do both in one run.                                                       |
 
+---
+
 ### `versionlock` plugin
 
-Sometimes it is useful to protect packages from all updates or to exclude certain versions of a package (because of known problems for example). For this purpose, the versionlock plugin will be of great help. 
+Sometimes it is useful to protect packages from all updates or to exclude certain versions of a package (because of known problems for example). For this purpose, the versionlock plugin will be of great help.
 
 You need to install an extra package:
 
 ```
 dnf install python3-dnf-plugin-versionlock
 ```
+
+---
+
+### `versionlock` plugin
 
 Examples:
 
@@ -1109,3 +1388,11 @@ Adding versionlock on: ansible-0:6.3.0-2.el9.*
 dnf versionlock list
 ansible-0:6.3.0-2.el9.*
 ```
+
+---
+
+<br/>
+<br/>
+<br/>
+
+# Questions ?

@@ -48,15 +48,17 @@ In this chapter, future Linux administrators will learn how to:
 [Generalities](#generalities)
 [The Users](#the-users)
 [The Shell](#the-shell)
-[Desktop environments](#desktop-environments)
-[Free / Open Source](#free--open-source)
+[General commands](#general-commands)
+[Display and Identification](#i-classfa-fa-desktopi-display-and-identification)
+[File Tree](#i-classfa-fa-folder-treei-file-tree)
 </div>
 <div>
 
-[GNU GPL](#gnu-gpl)
-[Areas of use](#areas-of-use)
-[Shell](#shell)
-[Check your Knowledge](#check-your-knowledge)
+[Visualization](#i-classfa-fa-file-linesi-visualization)
+[Search](#i-classfa-fa-magnifying-glassi-search)
+[Redirects and pipes](#i-classfa-fa-outdenti-redirects-and-pipes)
+[Aliases and Useful Functions](#alias-and-unalias-commands)
+[Check your Knowledge](#i-classfa-fa-user-checki-check-your-knowledge)
 [Back to Main Menu](../)
 
 </div>
@@ -113,7 +115,7 @@ The user of a Linux system will be defined in the `/etc/passwd` file, by:
 In other files the user will be defined by:
 
 * A **password**, which is encrypted before being stored (`/etc/shadow`).
-* A **command prompt**, or __prompt__ login, which is symbolized by a `#` for administrators and a `$` for other users (`/etc/profile`).
+* A **command prompt**, or __prompt__ login, which is symbolized by a `#` for administrators and a `$` for other users (`/etc/bashrc`).
 
 ---
 
@@ -325,7 +327,7 @@ clear (1)            - clear the terminal screen
 
 Once found by `apropos` or `whatis`, the manual is read by `man` ("Man is your friend").
 
-This set of manuals is divided into 8 sections, grouping information by topic, the default section being 1:
+This set of manuals is divided into 9 sections, grouping information by topic, the default section being 1:
 
 </div>
 <div>
@@ -390,7 +392,7 @@ shutdown [-h] [-r] time [message]
 
 Specify the shutdown time in the format `hh:mm` for a precise time, or `+mm` for a delay in minutes.
 
-To force an immediate stop, use the word `now` in place of the time. In this case, the optional message is not sent to other users of the system.
+To force an immediate stop, use the word `now` in place of the time.
 
 ---
 
@@ -596,7 +598,7 @@ The date display can follow the following formats:
 | `+%c`   | Locale's date and time (e.g., Thu Mar  3 23:05:25 2005)   |
 | `+%d`   | Day of month (e.g., 01)                                   |
 | `+%F`   | Date in `YYYY-MM-DD` format                               |
-| `+%G`   | Year                                                      |
+| `+%Y`   | Year                                                      |
 | `+%H`   | Hour (00..23)                                             |
 | `+%j`   | Day of the year (001..366)                                |
 | `+%m`   | Month number (01..12)                                     |
@@ -620,7 +622,7 @@ table {
 | `+%T`   | Time in `hh:mm:ss` format                                 |
 | `+%u`   | Day of the week (`1` for Monday)                          |
 | `+%V`   | Week number (`+%V`)                                       |
-| `+%x`   | Date in format `DD/MM/YYYY`                               |
+| `+%x`   | Date in the format of your language                         |
 
 ---
 
@@ -642,14 +644,14 @@ date -s "yyyy-MM-dd hh:mm[:ss]"
 
 ### `id`, `who` and `whoami` commands
 
-The `id` command is used to display information about users and groups. By default, no user parameter is added, and the information of the currently logged in user and group is displayed。
+The `id` command is used to display information about users and groups. By default, no user parameter is added, and the information of the currently logged in user and group is displayed.
 
 ```bash
 $ id rockstar
 uid=1000(rockstar) gid=1000(rockstar) groups=1000(rockstar),10(wheel)
 ```
 
-The `-g`, `-G`, `-n` and `-u` options display the main group GID, subgroup GIDs, names instead of numeric identifiers, and the user's UID respectively.
+The `-g`, `-G`, `-n` and `-u` options display the main group GID, subgroup GIDs, names instead of numeric identifiers (with `-u`, `-g` or `-G`), and the user's UID respectively.
 
 ---
 
@@ -810,7 +812,7 @@ ls [-a] [-i] [-l] [directory1] [directory2] […]
 <i class="fa fa-pen-to-square"></i> Example:
 
 ```bash
-$ ls /home
+$ ls -a /home
 .    ..    rockstar
 ```
 
@@ -847,8 +849,7 @@ The `ls` command, however, has a lot of options (see `man`):
 | `-d`                                                         | Displays information about a directory instead of listing its contents.                                                              |
 | `-g`                                                         | Like -l option, but do not list owner.                                                                                               |
 | `-h`                                                         | Displays file sizes in the most appropriate format (byte, kilobyte, megabyte, gigabyte, ...). `h` stands for Human Readable. Needs to be used with -l option.         |
-|
-`-s`                                                         | Displays the allocated size of each file, in blocks. In the GNU/Linux operating system, "block" is the smallest unit of storage in the file system, one block equals 4096Byte. |
+| `-s`                                                         | Displays the allocated size of each file, in blocks. |
 | `-A`                                                         | Displays all files in the directory except `.` and `..`                                                                              |
 | `-R`                                                         | Displays the contents of subdirectories recursively.                                                                                 |
 | `-F`                                                         | Displays the type of files. Prints a `/` for a directory, `*` for executables, `@` for a symbolic link, and nothing for a text file. |
@@ -883,7 +884,7 @@ table {
 | `4`             | Number of subdirectories (`.` and `..` included). For a file, it represents the number of hard links, and 1 represents itself. |
 | `rockstar`      | User ownership.                                                                                               |
 | `rockstar`      | Group ownership.                                        
-| `4096`          | For files, it shows the size of the file. For directories, it shows the fixed value of 4096 bytes occupied by the file naming. To calculate the total size of a directory, use `du -sh rockstar/` |
+| `4096`          | For files, it shows the size of the file. For directories, it shows the size of the list of names (often 4096 bytes), not of the contents. To calculate the total size of a directory, use `du -sh rockstar/` |
 | `25 oct. 08:10` | Last modified date.                                                                                           |
 | `rockstar`      | The name of the file (or directory).                                                                          |
 ---
@@ -931,7 +932,7 @@ total 1332
 <i class="fa fa-share-from-square"></i> List `/var` files larger than 1 megabyte but less than 1 gigabyte. The example here uses advanced `grep` commands with regular expressions. Novices don't have to struggle too much, there will be a special tutorial to introduce these regular expressions in the future.
 
 ```bash
-$ ls -lhR /var/ | grep ^\- | grep -E "[1-9]*\.[0-9]*M" 
+$ ls -lhR /var/ | grep ^\- | grep -E " [0-9.]+M " 
 ...
 -rw-r--r--. 1 apache apache 1.2M 10 may.  13:02 XB RiyazBdIt.ttf
 -rw-r--r--. 1 apache apache 1.2M 10 may.  13:02 XB RiyazBd.ttf
@@ -1084,7 +1085,7 @@ table {
 | --------------------------------- | -------------------------------------------------------------------------- |
 | `-t date`                         | Changes the date of last modification of the file with the specified date. |
 
-Date format: `[AAAA]MMJJhhmm[ss]`
+Date format: `[YYYY]MMDDhhmm[.ss]`
 
 ---
 
@@ -1215,7 +1216,7 @@ table {
 | Options                                                                        | Information                                                     |
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------- |
 | `-f`                                                                           | Don't ask for confirmation if overwriting the destination file. |
-| `-i`                                                                           | Request confirmation if overwriting destination file (default). |
+| `-i`                                                                           | Request confirmation if overwriting destination file (default for root). |
 
 ---
 
@@ -1281,7 +1282,7 @@ $ cp -r /home/rockstar /tmp
 
 | Options | Information                                                      |
 | ------- | ---------------------------------------------------------------- |
-| `-i`    | Request confirmation if overwriting (default).                   |
+| `-i`    | Request confirmation if overwriting (default for root).                   |
 | `-f`    | Do not ask for confirmation if overwriting the destination file. |
 | `-p`    | Keeps the owner, permissions and timestamp of the copied file.   |
 | `-r`    | Copies a directory with its files and subdirectories.            |
@@ -1652,7 +1653,7 @@ Here is an example with the file `dns-client.txt`:
 ### `sort` command
 
 ```bash
-$ sort -nr dns-client.txt
+$ sort -Vr dns-client.txt
 208.128.150.99
 208.128.150.98
 192.168.1.200
@@ -1779,7 +1780,7 @@ table {
 The `find` command searches for files or directories location.
 
 ```bash
-find directory [-name name] [-type type] [-user login] [-date date]
+find directory [-name name] [-type type] [-user login] [-mtime days]
 ```
 
 Since there are so many options to the `find` command, it is best to refer to the `man`.
@@ -1802,7 +1803,7 @@ If the search directory is not specified, the `find` command will search from th
 It is possible to use the `-exec` option of the `find` command to execute a command on each result line:
 
 ```bash
-$ find /tmp -name *.txt -exec rm -f {} \;
+$ find /tmp -name "*.txt" -exec rm -f {} \;
 ```
 
 The previous command searches for all files in the `/tmp` directory named `*.txt` and deletes them.
@@ -1829,7 +1830,7 @@ This will give us:
 rm -f /tmp/log1.txt ; rm -f /tmp/log2.txt ; rm -f /tmp/log3.txt ;
 ```
 
-The `;` character is a special shell character that must be protected by a `\` to prevent it from being interpreted too early by the `find` command (and not in the `-exec`).
+The `;` character is a special shell character that must be protected by a `\` to prevent it from being interpreted too early by the shell (and not passed to `find`).
 
 </br>
 
@@ -1837,7 +1838,7 @@ The `;` character is a special shell character that must be protected by a `\` t
 
 <i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
 
-`$ find /tmp -name *.txt -delete` does the same thing.
+`$ find /tmp -name "*.txt" -delete` does the same thing.
 </br>
 
 </div>
@@ -2033,7 +2034,7 @@ These streams point to peripheral files, but since everything is a file in UNIX/
 It is possible to redirect the input stream from another file with the character `<` or `<<`. The command will read the file instead of the keyboard:
 
 ```bash
-$ ftp -in serverftp << ftp-commands.txt
+$ ftp -in serverftp < ftp-commands.txt
 ```
 
 ---
@@ -2225,7 +2226,7 @@ $ ls -lia / | wc
 Search for a string in the result:
 
 ```bash
-$ ls -lia / | grep fichier
+$ ls -lia / | grep file
 ```
 ---
 
@@ -2470,11 +2471,11 @@ $ ls /; cd /home; ls -lia; cd /
 
 :heavy_check_mark: Which commands allow you to search for help on a command?
 
-- [ ] `google`   
-- [ ] `chuck --norris`   
-- [ ] `info`   
-- [ ] `apropos`   
-- [ ] `whatis`   
+- <input type="checkbox" onclick="this.blur()"> `google`
+- <input type="checkbox" onclick="this.blur()"> `chuck --norris`
+- <input type="checkbox" onclick="this.blur()"> `info`
+- <input type="checkbox" onclick="this.blur()"> `apropos`
+- <input type="checkbox" onclick="this.blur()"> `whatis`
 
 ---
 
@@ -2488,8 +2489,8 @@ $ ls /; cd /home; ls -lia; cd /
 
 :heavy_check_mark: Which command allows you to search for text in a file?
 
-- [ ] `find`   
-- [ ] `grep`   
+- <input type="checkbox" onclick="this.blur()"> `find`
+- <input type="checkbox" onclick="this.blur()"> `grep`
 
 ---
 
@@ -2497,8 +2498,8 @@ $ ls /; cd /home; ls -lia; cd /
 
 :heavy_check_mark: Which command allows you to search for a file?
 
-- [ ] `find`    
-- [ ] `grep`   
+- <input type="checkbox" onclick="this.blur()"> `find`
+- <input type="checkbox" onclick="this.blur()"> `grep`
 
 ---
 
@@ -2506,9 +2507,9 @@ $ ls /; cd /home; ls -lia; cd /
 
 :heavy_check_mark: Which command redirects the error stream of a command to a new `errors.log` file?
 
-- [ ] `ls -R / 2> errors.log`   
-- [ ] `ls -R / 2>> errors.log`   
-- [ ] `ls -R / 2> errors.log 2>&1`   
+- <input type="checkbox" onclick="this.blur()"> `ls -R / 2> errors.log`
+- <input type="checkbox" onclick="this.blur()"> `ls -R / 2>> errors.log`
+- <input type="checkbox" onclick="this.blur()"> `ls -R / 2> errors.log 2>&1`
 
 ---
 <br/>

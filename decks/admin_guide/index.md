@@ -44,7 +44,6 @@ footer: '**Rocky Linux Academy > Admin Guide > Index**'
 [Tasks](./11-tasks.html)
 [Network](./12-network.html)
 [Softwares](./13-softwares.html)
-[Special Authority](./14-special-authority.html)
 
 </div>
 </div>

@@ -31,5 +31,4 @@ footer: '**Rocky Linux Academy**'
 ## <i class="fa-solid fa-chalkboard-user"></i> What you will learn
 
 <i class="fa fa-book"></i> [Learning Linux Administration with Rocky Linux](./admin_guide/)
-<i class="fa fa-book"></i> [Learning Bash with Rocky Linux](./bash/) (soon)
 <i class="fa fa-book"></i> [Learning Ansible with Rocky Linux](./ansible/)

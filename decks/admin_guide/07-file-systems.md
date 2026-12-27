@@ -21,45 +21,15 @@ footer: '**Rocky Linux Academy > Admin Guide > File System**'
 
 ## Rocky Linux Admin Guide
 
+In this chapter you will learn how to work with filesystems.
+
 </div>
 
 ---
-<br/>
 
-# <i class="fa-solid fa-trophy"></i> Objectives
+## Objectives
 
-In this chapter you will learn how to .
-
-:heavy_check_mark: ;
-:heavy_check_mark: ;
-:heavy_check_mark: .
-
----
-<br/>
-
-# Plan
-
-* [](#4)
-  
----
-
-
----
-title: File System
-author: Antoine Morvan
-contributors: Steven Spencer, tianci li, Serge Croise
-tags:
-  - file system
-  - system administration
----
-
-# File System
-
-In this chapter you will learn how to work with filesystems.
-
-****
-
-**Objectives** : In this chapter, future Linux administrators will learn how to:
+In this chapter, future Linux administrators will learn how to:
 
 :heavy_check_mark: manage partitions on disk;   
 :heavy_check_mark: use LVM for a better use of disk resources;   
@@ -70,6 +40,10 @@ and also discover:
 :heavy_check_mark: how the tree structure is organized in Linux;   
 :heavy_check_mark: the different types of files offered and how to work with them;
 
+---
+
+## Objectives
+
 :checkered_flag: **hardware**, **disk**, **partition**, **lvm**, **linux**
 
 **Knowledge**: :star: :star:   
@@ -77,7 +51,34 @@ and also discover:
 
 **Reading time**: 20 minutes
 
-****
+---
+
+![bg opacity:.5](../assets/rocky_linux_logo.svg)
+
+<div class="plan_header">
+
+## Plan
+
+<div class="columns plan">
+<div>
+
+[Partitioning](#partitioning)
+[Logical Volume Manager (LVM)](#logical-volume-manager-lvm)
+[Structure of a file system](#structure-of-a-file-system)
+[Organization of a file system](#organization-of-a-file-system)
+[File naming convention](#file-naming-convention)
+[File attributes](#file-attributes)
+[Default rights and mask](#default-rights-and-mask)
+
+</div>
+<div>
+
+</div>
+</div>
+
+</div>
+
+---
 
 ## Partitioning
 
@@ -85,23 +86,41 @@ Partitioning will allow the installation of several operating systems because it
 
 The division of the physical disk into partitioned volumes is recorded in the partition table, stored in the first sector of the disk (MBR: _Master Boot Record_).
 
+---
+
+## Partitioning
+
 For **MBR** partition table types, the same physical disk can be divided into a maximum of 4 partitions:
 
 * *Primary partition* (or main partition)
 * *Extended partition*
 
-!!! Warning
+---
 
-    There can be only one extended partition per physical disk, that is, a physical disk can have in the MBR partition table up to:
-    
-    1. Three primary partitions plus one extended partition
-    2. Four primary partitions 
+## Partitioning
 
-    The extended partition cannot write data and format, and can only contain logical partitions. The largest physical disk that can be recognized by the MBR partition table is **2TB**.
+<div class="warning">
+
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+There can be only one extended partition per physical disk, that is, a physical disk can have in the MBR partition table up to:
+
+1. Three primary partitions plus one extended partition
+2. Four primary partitions
+
+The extended partition cannot write data and format, and can only contain logical partitions. The largest physical disk that can be recognized by the MBR partition table is **2TB**.
+
+</div>
+
+---
+
+## Partitioning
 
 ![Breakdown into only 4 primary partitions](images/07-file-systems-001.png)
 
 ![Breakdown into 3 primary partitions and one extended](images/07-file-systems-002.png)
+
+---
 
 ### Naming conventions for device file names
 
@@ -113,6 +132,13 @@ In the world of GNU/Linux, everything is a file. For disks, they are recognized 
 |SCSI/SATA/USB hard disk | /dev/sd[a-z]           |
 |Optical drive           | /dev/cdrom or /dev/sr0 |
 |Floppy disk             | /dev/fd[0-7]           |
+
+---
+
+### Naming conventions for device file names
+
+| Hardware               | Device file name       | 
+|---                     |---                     |
 |Printer (25 pins)       | /dev/lp[0-2...]        |
 |Printer (USB)           | /dev/usb/lp[0-15]      |
 |Mouse                   | /dev/mouse             |  
@@ -120,21 +146,35 @@ In the world of GNU/Linux, everything is a file. For disks, they are recognized 
 
 The Linux kernel contains drivers for most hardware devices.
 
-What we call _devices_ are the files, stored without `/dev`, identifying the different hardware detected by the motherboard.
+What we call _devices_ are the files, stored in `/dev`, identifying the different hardware detected by the motherboard.
+
+---
+
+### Naming conventions for device file names
 
 The service called udev is responsible for applying the naming conventions (rules) and applying them to the devices it detects.
 
 For more information, please see [here](https://www.kernel.org/doc/html/latest/admin-guide/devices.html).
 
-### Device partition number 
+---
+
+### Device partition number
 
 The number after the block device (storage device) indicates a partition. For MBR partition tables, the number 5 must be the first logical partition.
 
-!!! Warning
+<div class="warning">
 
-    Attention please! The partition number we mentioned here mainly refers to the partition number of the block device (storage device).
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+Attention please! The partition number we mentioned here mainly refers to the partition number of the block device (storage device).
+
+</div>
 
 ![Identification of partitions](images/07-file-systems-003.png)
+
+---
+
+### Device partition number
 
 There are at least two commands for partitioning a disk: `fdisk` and `cfdisk`. Both commands have an interactive menu. `cfdisk` is more reliable and better optimized, so it is best to use it.
 
@@ -145,6 +185,8 @@ sudo fdisk -l
 sudo fdisk -l /dev/sdc
 sudo fdisk -l /dev/sdc2
 ```
+
+---
 
 ### `parted` command
 
@@ -158,13 +200,19 @@ parted [-l] [device]
 
 Under graphical interface, there is the very complete `gparted` tool: *G*nome *PAR*tition *ED*itor.
 
-The `gparted -l` command lists all logical devices on a computer.
+---
 
-The `gparted` command alone will return to an interactive mode with its own internal options:
+### `parted` command
+
+The `parted -l` command lists all logical devices on a computer.
+
+The `parted` command alone will return to an interactive mode with its own internal options:
 
 * `help` or an incorrect command will display these options.
-* `print all` in this mode will have the same result as `gparted -l` on the command line.
+* `print all` in this mode will have the same result as `parted -l` on the command line.
 * `quit` to return to the prompt.
+
+---
 
 ### `cfdisk` command
 
@@ -173,6 +221,16 @@ The `cfdisk` command is used to manage partitions.
 ```
 cfdisk device
 ```
+
+---
+
+### `cfdisk` command
+
+<style scoped>
+code {
+  font-size: 0.55em;
+}
+</style>
 
 Example:
 
@@ -195,6 +253,16 @@ $ sudo cfdisk /dev/sda
      [  Write ]  [  Dump  ]
 ```
 
+---
+
+### `cfdisk` command
+
+<style scoped>
+li {
+  font-size: .8em;
+}
+</style>
+
 The preparation, without _LVM_, of the physical media goes through five steps:
 
 * Setting up the physical disk;
@@ -203,23 +271,34 @@ The preparation, without _LVM_, of the physical media goes through five steps:
 * Mounting of file systems (registration of the file system in the tree structure);
 * Manage user access.
 
+---
+
 ## Logical Volume Manager (LVM)
 
-**L**ogical **V**olume **M**anager (*LVM]*)
+**L**ogical **V**olume **M**anager (*LVM*)
 
 The partition created by the **standard partition** cannot dynamically adjust the resources of the hard disk, once the partition is mounted, the capacity is completely fixed, this constraint is unacceptable on the server. Although the standard partition can be forcibly expanded or shrunk through certain technical means, it is easy to cause data loss. LVM can solve this problem very well. LVM is available under Linux from kernel version 2.4, and its main features are:
 
 * More flexible disk capacity;
 * Online data movement;
+
+---
+
+## Logical Volume Manager (LVM)
+
 * Disks in _stripe_ mode;
 * Mirrored volumes (recopy);
 * Volume snapshots (_snapshot_).
 
-The principle of LVM is very simple: 
+The principle of LVM is very simple:
 
 * a logical abstraction layer is added between the physical disk (or disk partition) and the file system
 * merge multiple disks (or disk partition) into Volume Group(**VG**) 
 * perform underlying disk management operations on them through something called Logical Volume(**LV**).
+
+---
+
+## Logical Volume Manager (LVM)
 
 **The physical media**: The storage medium of the LVM can be the entire hard disk, disk partition, or RAID array. The device must be converted, or initialized, to an LVM Physical Volume(**PV**), before further operations can be performed.
 
@@ -229,21 +308,43 @@ The principle of LVM is very simple:
 
 **LV(Logical Volume)**: Similar to hard disk partitions in standard partitions, LV is built on top of VG. You can set up a file system on LV.
 
+---
+
+## Logical Volume Manager (LVM)
+
 <b><font color="blue">PE</font></b>: The smallest unit of storage that can be allocated in a Physical Volume, default to <b>4MB</b>. You can specify an additional size.
 
 <b><font color="blue">LE</font></b>: The smallest unit of storage that can be allocated in a Logical Volume. In the same VG, PE and LE are the same and correspond one to one.
 
 ![Volume group, PE size equal to 4MB](images/07-file-systems-004.png)
 
+---
+
+## Logical Volume Manager (LVM)
+
 The disadvantage is that if one of the physical volumes becomes out of order, then all the logical volumes that use this physical volume are lost. You will have to use LVM on raid disks.
 
-!!! note
+<div class="note">
 
-    LVM is only managed by the operating system. Therefore the _BIOS_ needs at least one partition without LVM to boot.
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
 
-!!! info
+LVM is only managed by the operating system. Therefore the _BIOS_ needs at least one partition without LVM to boot.
 
-    In the physical disk, the smallest storage unit is the **sector**; in the file system, the smallest storage unit of GNU/Linux is the **block**, which is called **cluster** in Windows operating system.; in RAID, the smallest storage unit is **chunk**.
+</div>
+
+---
+
+## Logical Volume Manager (LVM)
+
+<div class="info">
+
+<i class="fa info-icon fa-circle-info fa-pull-left fa-2x"></i>
+
+In the physical disk, the smallest storage unit is the **sector**; in the file system, the smallest storage unit of GNU/Linux is the **block**, which is called **cluster** in Windows operating system.; in RAID, the smallest storage unit is **chunk**.
+
+</div>
+
+---
 
 ### The Writing Mechanism of LVM
 
@@ -253,23 +354,41 @@ There are several storage mechanisms when storing data to **LV**, two of which a
 * Volumes in _stripe_ mode;
 * Mirrored volumes.
 
+---
+
+### The Writing Mechanism of LVM
+
 ![Linear volumes](images/07-file-systems-005.png)
+
+---
+
+### The Writing Mechanism of LVM
 
 ![Volumes in stripe mode](images/07-file-systems-006.png)
 
+---
+
 ### LVM commands for volume management
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
 
 The main relevant commands are as follows:
 
 | Item                | PV       | VG       | LV        |
 |:---:                |:---:     |:---:     |:---:      |
-| scan                | pcscan   |vgscan    | lvscan    |
+| scan                | pvscan   |vgscan    | lvscan    |
 | create              | pvcreate | vgcreate | lvcreate  |
 | display             | pvdisplay| vgdisplay| lvdisplay |
 | remove              | pvremove | vgremove | lvremove  |
 | extend              |          | vgextend | lvextend  |
 | reduce              |          | vgreduce | lvreduce  |
 | summary information | pvs      | vgs      | lvs       |
+
+---
 
 #### `pvcreate` command
 
@@ -286,6 +405,10 @@ Example:
 pvcreate -- physical volume « /dev/hdb1 » successfully created
 ```
 
+---
+
+#### `pvcreate` command
+
 You can also use a whole disk (which facilitates disk size increases in virtual environments for example).
 
 ```
@@ -297,9 +420,15 @@ pvcreate -- physical volume « /dev/hdb » successfully created
 [root]# pvcreate /dev/sd[b-d]1
 ```
 
+---
+
+#### `pvcreate` command
+
 | Option | Description                                                                        |
 |--------|------------------------------------------------------------------------------------|
 | `-f`   | Forces the creation of the volume (disk already transformed into physical volume). Use with extreme caution.|
+
+---
 
 #### `vgcreate` command
 
@@ -314,11 +443,13 @@ Example:
 ```
 [root]# vgcreate volume1 /dev/hdb1
 …
-vgcreate – volume group « volume1 » successfully created and activated
+vgcreate -- volume group « volume1 » successfully created and activated
 
 [root]# vgcreate vg01 /dev/sd{b,c,d}1
 [root]# vgcreate vg02 /dev/sd[b-d]1
 ```
+
+---
 
 #### `lvcreate` command
 
@@ -331,9 +462,13 @@ lvcreate -L size [-n name] VG_name
 Example:
 
 ```
-[root]# lvcreate –L 600M –n VolLog1 volume1
+[root]# lvcreate -L 600M -n VolLog1 volume1
 lvcreate -- logical volume « /dev/volume1/VolLog1 » successfully created
 ```
+
+---
+
+#### `lvcreate` command
 
 | Option    | Description                                                         |
 |-----------|---------------------------------------------------------------------|
@@ -341,9 +476,19 @@ lvcreate -- logical volume « /dev/volume1/VolLog1 » successfully created
 | `-n name` | LV name. Special file created in `/dev/name_volume` with this name. |
 | `-l  number`  | In addition to using the capacity unit of the hard disk, you can also use the number of PE. One PE equals 4MB. |
 
-!!! info
+---
 
-    After you create a logical volume with the `lvcreate` command, the naming rule of the operating system is - `/dev/VG_name/LV_name`, this file type is a soft link (otherwise known as a symbolic link). The link file points to files like `/dev/dm-0` and `/dev/dm-1`.
+#### `lvcreate` command
+
+<div class="info">
+
+<i class="fa info-icon fa-circle-info fa-pull-left fa-2x"></i>
+
+After you create a logical volume with the `lvcreate` command, the naming rule of the operating system is - `/dev/VG_name/LV_name`, this file type is a soft link (otherwise known as a symbolic link). The link file points to files like `/dev/dm-0` and `/dev/dm-1`.
+
+</div>
+
+---
 
 ### LVM commands to view volume information
 
@@ -361,6 +506,8 @@ Example:
 [root]# pvdisplay /dev/PV_name
 ```
 
+---
+
 #### `vgdisplay` command
 
 The `vgdisplay` command allows you to view information about volume groups.
@@ -374,6 +521,8 @@ Example:
 ```
 [root]# vgdisplay volume1
 ```
+
+---
 
 #### `lvdisplay` command
 
@@ -389,7 +538,15 @@ Example:
 [root]# lvdisplay /dev/volume1/VolLog1
 ```
 
+---
+
 ### Preparation of the physical media
+
+<style scoped>
+li {
+  font-size: .8em;
+}
+</style>
 
 The preparation with LVM of the physical support is broken down as follows:
 
@@ -402,6 +559,8 @@ The preparation with LVM of the physical support is broken down as follows:
 * Mounting file systems
 * Manage user access
 
+---
+
 ## Structure of a file system
 
 A _file system_ **FS** is in charge of the following actions:
@@ -413,9 +572,11 @@ A _file system_ **FS** is in charge of the following actions:
 
 The Linux operating system is able to use different file systems (ext2, ext3, ext4, FAT16, FAT32, NTFS, HFS, BtrFS, JFS, XFS, ...).
 
+---
+
 ### `mkfs` command
 
-The `mkfs`(make file system) command allows you to create a Linux file system. 
+The `mkfs`(make file system) command allows you to create a Linux file system.
 
 ```
 mkfs [-t fstype] filesys
@@ -431,15 +592,29 @@ Example:
 |--------|-------------------------------------------|
 | `-t`   | Indicates the type of file system to use. |
 
-!!! Warning
+---
 
-    Without a file system it is not possible to use the disk space.
+### `mkfs` command
+
+<div class="warning">
+
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+Without a file system it is not possible to use the disk space.
+
+</div>
 
 Each file system has a structure which is identical on each partition. A **Boot Sector** and a **Super block** initialized by the system and then an **Inode table** and a **Data block** initialized by the administrator.
 
-!!! Note
+<div class="note">
 
-    The only exception is the **swap** partition.
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+The only exception is the **swap** partition.
+
+</div>
+
+---
 
 ### Boot sector
 
@@ -449,15 +624,31 @@ Boot sector is the first sector of bootable storage media, that is, 0 cylinder, 
 2. DPT(disk partition table): 64 bytes.
 3. BRID(boot record ID): 2 bytes.
 
+---
+
+### Boot sector
+
 |   Item      |   Description |
 |   ---       |   ---         |
 |   MBR       | Stores the "boot loader"(or "GRUB"); load the kernel, pass parameters; provide a menu interface at boot time; transfer to another loader, such as when multiple operating systems are installed. |
 |   DPT       | Record the partition status of the entire disk.              |
 |   BRID      | Its function is to determine whether the device can be used to boot.               |
 
+---
+
 ### Super block
 
 The size of the **Super block** table is defined at creation. It is present on each partition and contains the elements necessary for its utilization.
+
+---
+
+### Super block
+
+<style scoped>
+li {
+  font-size: .8em;
+}
+</style>
 
 It describes the File System:
 
@@ -471,27 +662,49 @@ It describes the File System:
 * Size of the inode list;
 * Number and list of free inodes.
 
+---
+
+### Super block
+
 A copy is loaded in the central memory as soon as the system is initialized. This copy is updated as soon as it is modified and the system saves it periodically (command `sync`).
 
 When the system stops, it also copies this table in memory to its block.
+
+---
 
 ### Table of inodes
 
 The size of the **inode table** is defined at its creation and is stored on the partition. It consists of records, called inodes, corresponding to the files created. Each record contains the addresses of the data blocks making up the file.
 
-!!! Note
+<div class="note">
 
-    An inode number is unique within a file system.
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+An inode number is unique within a file system.
+
+</div>
 
 A copy is loaded in the central memory as soon as the system is initialized. This copy is updated as soon as it is modified and the system saves it periodically (command `sync`).
+
+---
+
+### Table of inodes
 
 When the system stops, it also copies this table in memory to its block.
 
 A file is managed by its inode number.
 
-!!! Note
+<div class="note">
 
-    The size of the inode table determines the maximum number of files the FS can contain.
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+The size of the inode table determines the maximum number of files the FS can contain.
+
+</div>
+
+---
+
+### Table of inodes
 
 Information present in the *inode table* :
 
@@ -500,11 +713,18 @@ Information present in the *inode table* :
 * Owner identification number;
 * Identification number of the owner group;
 * Number of links on this file;
+
+---
+
+### Table of inodes
+
 * Size of the file in bytes;
 * Date the file was last accessed;
 * Date the file was last modified;
-* Date of the last modification of the inode (= creation);
+* Date of the last modification of the inode;
 * Table of several pointers (block table) to the logical blocks containing the pieces of the file.
+
+---
 
 ### Data block
 
@@ -514,15 +734,27 @@ Its size corresponds to the rest of the available space of the partition. This a
 
 These tables are written to the hard disk when the system is shut down.
 
-!!! Danger
+---
 
-    In the event of a sudden stop, the file system may lose its consistency and cause data loss.
+### Data block
+
+<div class="danger">
+
+<i class="fa danger-icon fa-exclamation-triangle fa-pull-left fa-2x"></i>
+
+In the event of a sudden stop, the file system may lose its consistency and cause data loss.
+
+</div>
+
+---
 
 ### Repairing the file system
 
 It is possible to check the consistency of a file system with the `fsck` command.
 
 In case of errors, solutions are proposed to repair the inconsistencies. After repair, files that remain without entries in the inode table are attached to the `/lost+found` folder of the logical drive.
+
+---
 
 #### `fsck` command
 
@@ -538,18 +770,28 @@ Example:
 [root]# fsck /dev/sda1
 ```
 
+---
+
+#### `fsck` command
+
 To check the root partition, it is possible to create a `forcefsck` file and reboot or run `shutdown` with the `-F` option.
 
 ```
 [root]# touch /forcefsck
 [root]# reboot
 or
-[root]# shutdown –r -F now
+[root]# shutdown -r -F now
 ```
 
-!!! Warning
+<div class="warning">
 
-    The partition to be checked must be unmounted.
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+The partition to be checked must be unmounted.
+
+</div>
+
+---
 
 ## Organization of a file system
 
@@ -557,13 +799,25 @@ By definition, a File System is a tree structure of directories built from a roo
 
 ![Organization of a file system](images/07-file-systems-008.png)
 
-!!! Note
+---
 
-    In Linux everything is a file.
+## Organization of a file system
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+In Linux everything is a file.
+
+</div>
 
 Text document, directory, binary, partition, network resource, screen, keyboard, Unix kernel, user program, ...
 
 Linux meets the **FHS** (_Filesystems Hierarchy Standard_) (see `man hier`) which defines the names of folders and their roles.
+
+---
+
+## Organization of a file system
 
 | Directory  | Observation                                                   | Abbreviation of               |
 |------------|---------------------------------------------------------------|-------------------------------|
@@ -571,36 +825,71 @@ Linux meets the **FHS** (_Filesystems Hierarchy Standard_) (see `man hier`) whic
 | `/boot`    | Files related to system startup                               |                               |
 | `/sbin`    | Commands necessary for system startup and repair              | _system binaries_             |
 | `/bin`     | Executables of basic system commands                          | _binaries_                    |
-| `/usr/bin` | System administration commands                                |                               |
+| `/usr/sbin` | System administration commands                                |                               |
+
+---
+
+## Organization of a file system
+
+| Directory  | Observation                                                   | Abbreviation of               |
+|------------|---------------------------------------------------------------|-------------------------------|
 | `/lib`     | Shared libraries and kernel modules                           | _libraries_                   |
 | `/usr`     | Everything that is not necessary for minimal system operation | _UNIX System Resources_       |
-| `/mnt`     | For mounting temporary SF                                     | _mount_                       |
+| `/mnt`     | For mounting temporary FS                                     | _mount_                       |
 | `/media`   | For mounting removable media                                  |                               |
 | `/misc`    | Mount the shared directory of the NFS service.                |                               |
+
+---
+
+## Organization of a file system
+
+| Directory  | Observation                                                   | Abbreviation of               |
+|------------|---------------------------------------------------------------|-------------------------------|
 | `/root`    | Administrator's login directory                               |                               |
 | `/home`    | User data                                                     |                               |
 | `/tmp`     | Temporary files                                               | _temporary_                   |
 | `/dev`     | Special device files                                          | _device_                      |
 | `/etc`     | Configuration and script files                                | _editable text configuration_ |
 | `/opt`     | Specific to installed applications                            | _optional_                    |
+
+---
+
+## Organization of a file system
+
+| Directory  | Observation                                                   | Abbreviation of               |
+|------------|---------------------------------------------------------------|-------------------------------|
 | `/proc`    | Virtual file system representing different processes          | _processes_                   |
 | `/var`     | Miscellaneous variable files                                  | _variables_                   |
 | `/sys`     | Virtual file system, similar to /proc                         |                               |
 | `/run`     | That is /var/run                                              |                               |
 | `/srv`     | Service Data Directory                                        | _service_                     |
 
+---
+
+## Organization of a file system
+
 * To perform a mount or unmount, at the tree level, you must not be under its mount point.
 * Mounting on a non-empty directory does not delete the content. It is only hidden.
 * Only the administrator can perform mounts.
 * Mount points to be automatically mounted at boot time must be entered in `/etc/fstab`.
 
+---
+
 ### `/etc/fstab` file
 
 The `/etc/fstab` file is read at system startup and contains the mounts to be performed. Each file system to be mounted is described on a single line, the fields being separated by spaces or tabs.
 
-!!! Note
+<div class="note">
 
-    Lines are read sequentially (`fsck`, `mount`, `umount`).
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+Lines are read sequentially (`fsck`, `mount`, `umount`).
+
+</div>
+
+---
+
+### `/etc/fstab` file
 
 ```
 /dev/mapper/VolGroup-lv_root   /         ext4    defaults        1   1
@@ -613,6 +902,16 @@ proc                           /proc     proc    defaults        0   0
   1                              2         3        4            5   6
 ```
 
+---
+
+### `/etc/fstab` file
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
+
 | Column | Description                                                                                       |
 |--------|---------------------------------------------------------------------------------------------------|
 | 1      | File system device (`/dev/sda1`, UUID=..., ...)                                                   |
@@ -620,29 +919,57 @@ proc                           /proc     proc    defaults        0   0
 | 3      | Filesystem type (ext4, swap, ...)                                                                 |
 | 4      | Special options for mounting (`defaults`, `ro`, ...)                                              |
 | 5      | Enable or disable backup management (0:not backed up, 1:backed up)                                |
-| 6      | Check order when checking the SF with the `fsck` command (0:no check, 1:priority, 2:not priority) |
+| 6      | Check order when checking the FS with the `fsck` command (0:no check, 1:priority, 2:not priority) |
+
+---
+
+### `/etc/fstab` file
 
 The `mount -a` command allows you to mount automatically based on the contents of the configuration file `/etc/fstab`, the mounted information is then written to `/etc/mtab`.
 
-!!! Warning
+---
 
-    Only the mount points listed in `/etc/fstab` will be mounted on reboot. Generally speaking, we do not recommend writing USB flash disk and removable hard drives to the `/etc/fstab` file, because when the external device is unplugged and rebooted, the system will prompt that the device cannot be found, resulting in a failure to boot. So what am I supposed to do? Temporary mount, for example:
-    
-    ```bash
-    Shell > mkdir /mnt/usb     
-    Shell > mount -t  vfat  /dev/sdb1  /mnt/usb  
-    
-    # Read the information of the USB flash disk
-    Shell > cd /mnt/usb/
+### `/etc/fstab` file
 
-    # When not needed, execute the following command to pull out the USB flash disk
-    Shell > umount /mnt/usb
-    ```
+<style scoped>
+code {
+  font-size: 0.4em;
+}
+</style>
 
-!!! info
+<div class="warning">
 
-    It is possible to make a copy of the `/etc/mtab` file or to copy its contents to `/etc/fstab`.
-    If you want to view the UUID of the device partition number, type the following command: `lsblk -o name,uuid`. UUID is the abbreviation of `Universally Unique Identifier`.
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+Only the mount points listed in `/etc/fstab` will be mounted on reboot. Generally speaking, we do not recommend writing USB flash disk and removable hard drives to the `/etc/fstab` file, because when the external device is unplugged and rebooted, the system will prompt that the device cannot be found, resulting in a failure to boot. So what am I supposed to do? Temporary mount, for example:
+
+```bash
+Shell > mkdir /mnt/usb
+Shell > mount -t  vfat  /dev/sdb1  /mnt/usb
+
+# Read the information of the USB flash disk
+Shell > cd /mnt/usb/
+
+# When not needed, execute the following command to pull out the USB flash disk
+Shell > umount /mnt/usb
+```
+
+</div>
+
+---
+
+### `/etc/fstab` file
+
+<div class="info">
+
+<i class="fa info-icon fa-circle-info fa-pull-left fa-2x"></i>
+
+It is possible to make a copy of the `/etc/mtab` file or to copy its contents to `/etc/fstab`.
+If you want to view the UUID of the device partition number, type the following command: `lsblk -o name,uuid`. UUID is the abbreviation of `Universally Unique Identifier`.
+
+</div>
+
+---
 
 ### Mount management commands
 
@@ -660,6 +987,16 @@ Example:
 [root]# mount /dev/sda7 /home
 ```
 
+---
+
+#### `mount` command
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
+
 | Option | Description                                                                    |
 |--------|--------------------------------------------------------------------------------|
 | `-n`   | Mount without writing to `/etc/mtab`.                                          |
@@ -669,9 +1006,19 @@ Example:
 | `-w`   | Mounts the file system read/write, by default (equivalent `-o rw`).            |
 | `-o`   | Argument followed by a comma-separated list of options (`remount`, `ro`, ...). |
 
-!!! Note
+---
 
-    The `mount` command alone displays all mounted file systems.
+#### `mount` command
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+The `mount` command alone displays all mounted file systems.
+
+</div>
+
+---
 
 #### `umount` command
 
@@ -688,6 +1035,10 @@ Example:
 [root]# umount /dev/sda7
 ```
 
+---
+
+#### `umount` command
+
 | Option | Description                                        |
 |--------|----------------------------------------------------|
 | `-n`   | Unmount without writing to `/etc/mtab`.            |
@@ -695,9 +1046,19 @@ Example:
 | `-f`   | Force unmount.                                     |
 | `-a`   | Unmount all filesystems mentioned in `/etc/fstab`. |
 
-!!! Note
+---
 
-    When disassembling, you must not stay below the mounting point. Otherwise, the following error message is displayed: `device is busy`.
+#### `umount` command
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+When disassembling, you must not stay below the mounting point. Otherwise, the following error message is displayed: `device is busy`.
+
+</div>
+
+---
 
 ## File naming convention
 
@@ -708,19 +1069,45 @@ As in any system, in order to be able to find one's way through the tree structu
 * Uppercase and lowercase letters are differentiated;
 * Most files have no concept of file extension. In the GNU/Linux world, most file extensions are not required, except for a few (for example, .jpg, .mp4, .gif, etc.).
 
+---
+
+## File naming convention
+
 Groups of words separated by spaces must be enclosed in quotation marks:
 
 ```
 [root]# mkdir "working dir"
 ```
 
-!!! Note
+<div class="note">
 
-    While there is nothing technically wrong with creating a file or directory with a space in it, it is generally a "best practice" to avoid this and replace any space with an underscore.
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
 
-!!! Note
+While there is nothing technically wrong with creating a file or directory with a space in it, it is generally a "best practice" to avoid this and replace any space with an underscore.
 
-    The **.** at the beginning of the file name only serves to hide it from a simple `ls`.
+</div>
+
+---
+
+## File naming convention
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+The **.** at the beginning of the file name only serves to hide it from a simple `ls`.
+
+</div>
+
+---
+
+## File naming convention
+
+<style scoped>
+li {
+  font-size: .8em;
+}
+</style>
 
 Examples of file extension agreements:
 
@@ -733,6 +1120,8 @@ Examples of file extension agreements:
 * `.tgz` : data file archived with the `tar` utility and compressed with the `gzip` utility;
 * `.html` : web page.
 
+---
+
 ### Details of a file name
 
 ```
@@ -741,17 +1130,32 @@ Examples of file extension agreements:
 1      2    3     4  5    6    7       8               9
 ```
 
+---
+
+### Details of a file name
+
 | Part |	Description                                                                       |
 |-----|-----------------------------------------------------------------------------------|
 | `1` | Inode number                                                                      |
 | `2` | File type (1st character of the block of 10), "-" means this is an ordinary file. |
 | `3` | Access rights (last 9 characters of the block of 10)                              |
 | `4` | If this is a directory, this number represents how many subdirectories there are in that directory, including hidden ones. If this is a file, indicates the number of hard links, when the number 1 is, that is, there is only one hard link, that is, it itself.                   |
+
+---
+
+### Details of a file name
+
+| Part |	Description                                                                       |
+|-----|-----------------------------------------------------------------------------------|
 | `5` | Name of the owner                                                                 |
 | `6` | Name of the group                                                                 |
 | `7` | Size (byte, kilo, mega)                                                           |
 | `8` | Date of last update                                                               |
 | `9` | Name of the file                                                                  |
+
+---
+
+### Details of a file name
 
 In the GNU/Linux world, there are seven file types:
 
@@ -760,10 +1164,26 @@ In the GNU/Linux world, there are seven file types:
 | **-**       | Represents a ordinary file. Including plain text files (ASCII); binary files (binary); data format files (data); various compressed files. |
 | **d**       | Represents a directory file. |
 | **b**       | Block device file. Including all kinds of hard drives, USB drives and so on. | 
+
+---
+
+### Details of a file name
+
+| File types  | Description                                                                                                                                |
+|:-----------:|--------------------------------------------------------------------------------------------------------------------------------------------|
 | **c**       | Character device file. Interface device of serial port, such as mouse, keyboard, etc. |
 | **s**       | Socket file. It is a file specially used for network communication. | 
+
+---
+
+### Details of a file name
+
+| File types  | Description                                                                                                                                |
+|:-----------:|--------------------------------------------------------------------------------------------------------------------------------------------|
 | **p**       | Pipe file. It is a special file type, the main purpose is to solve the errors caused by multiple programs accessing a file at the same time. FIFO is the abbreviation of first-in-first-out. |
-| **l**       | Soft link files, also called symbolic link files, are similar to shortcuts in Windows. Hard link file, also known as physical link file.| 
+| **l**       | Soft link files, also called symbolic link files, are similar to shortcuts in Windows. Hard link file, also known as physical link file.|
+
+---
 
 #### Supplementary description of directory
 
@@ -785,6 +1205,8 @@ Shell > ls -ldi /tmp/t1
 1179657 drwxr-xr-x 2 root root 4096 Nov 14 18:41 /tmp/t1
 ```
 
+---
+
 #### Special files
 
 In order to communicate with peripherals (hard disks, printers...), Linux uses interface files called special files (_device file_ or _special file_). They allow identification by the peripherals.
@@ -796,6 +1218,10 @@ They are defined in two modes:
 * **block** mode;
 * **character** mode.
 
+---
+
+#### Special files
+
 ```bash
 # Block device file
 Shell > ls -l /dev/sda
@@ -806,6 +1232,8 @@ Shell > ls -l /dev/tty0
 crw-------   1   root  root  8, 0 jan 1 1970 /dev/tty0
 ```
 
+---
+
 #### Communication files
 
 These are the pipe (_pipes_) and the _socket_ files.
@@ -814,6 +1242,8 @@ These are the pipe (_pipes_) and the _socket_ files.
 One process writes transient information to a _pipe_ file and another reads it. After reading, the information is no longer accessible.
 
 * **Socket files** allow bidirectional inter-process communication (on local or remote systems). They use an _inode_ of the file system.
+
+---
 
 #### Link files
 
@@ -824,12 +1254,26 @@ There are two types of link files:
 * Soft link file, also called symbolic link files;
 * Hard link file, also called physical link files.
 
+---
+
+#### Link files
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
+
 Their main features are:
 
 | Link types        | Description        | 
 | ---               | ---                |
 | soft link file    | A shortcut similar to Windows. It has permission of 777 and points to the original file. When the original file is deleted, the linked file and the original file are displayed in red.|
-| Hard link file    | The original file has the same _ inode_ number as the hard-linked file. They can be updated synchronously, including the contents of the file and when it was modified. Cannot cross partitions, cannot cross file systems. Cannot be used for directories. |
+| Hard link file    | The original file has the same _inode_ number as the hard-linked file. They can be updated synchronously, including the contents of the file and when it was modified. Cannot cross partitions, cannot cross file systems. Cannot be used for directories. |
+
+---
+
+#### Link files
 
 Specific examples are as follows:
 
@@ -846,23 +1290,35 @@ Shell > rm -rf /root/Afile
 
 ![Present the effect](images/07-file-systems-019.png)
 
+---
+
+#### Link files
+
+<style scoped>
+code {
+  font-size: 0.55em;
+}
+</style>
+
 ```bash
 Shell > cd /home/paul/
-Shell > ls –li letter
-666 –rwxr--r-- 1 root root … letter
+Shell > ls -li letter
+666 -rwxr--r-- 1 root root … letter
 
 # The ln command does not add any options, indicating a hard link
 Shell > ln /home/paul/letter /home/jack/read
 
 # The essence of hard links is the file mapping of the same inode number in different directories.
-Shell > ls –li /home/*/*
-666 –rwxr--r-- 2 root root … letter
-666 –rwxr--r-- 2 root root … read
+Shell > ls -li /home/*/*
+666 -rwxr--r-- 2 root root … letter
+666 -rwxr--r-- 2 root root … read
 
 # If you use a hard link to a directory, you will be prompted:
 Shell > ln  /etc/  /root/etc_hardlink
 ln: /etc: hard link not allowed for directory
 ```
+
+---
 
 ## File attributes
 
@@ -873,7 +1329,15 @@ These controls are functions of:
 * file access permissions ;
 * users (_ugo_ _Users Groups Others_).
 
+---
+
 ### Basic permissions of files and directories
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
 
 The description of **file permissions** is as follows:
 
@@ -884,6 +1348,16 @@ The description of **file permissions** is as follows:
 | x                | Execute. Considers the file as an e**X**ecutable (binary or script).               |
 | -                | No right                                                                           |
 
+---
+
+### Basic permissions of files and directories
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
+
 The description of **directory permissions** is as follows:
 
 | Directory permissions | Description                                                                        |
@@ -893,9 +1367,19 @@ The description of **directory permissions** is as follows:
 | x                     | Execute. Allows descending in the directory (`cd`).                                |
 | -                     | No right                                                                           |
 
-!!! info
+---
 
-    For the permissions of a directory, `r` and `x` usually appear at the same time. Moving or renaming a file depends on whether the directory where the file is located has `w` permission, and so does deleting a file.
+### Basic permissions of files and directories
+
+<div class="info">
+
+<i class="fa info-icon fa-circle-info fa-pull-left fa-2x"></i>
+
+For the permissions of a directory, `r` and `x` usually appear at the same time. Moving or renaming a file depends on whether the directory where the file is located has `w` permission, and so does deleting a file.
+
+</div>
+
+---
 
 ### User type corresponding to basic permission
 
@@ -905,9 +1389,15 @@ The description of **directory permissions** is as follows:
 | g        | Owner group                    |
 | o        | Others users                   |
 
-!!! info
+<div class="info">
 
-    In some commands it is possible to designate everyone with **a** (_all_). **a = ugo**.
+<i class="fa info-icon fa-circle-info fa-pull-left fa-2x"></i>
+
+In some commands it is possible to designate everyone with **a** (_all_). **a = ugo**.
+
+</div>
+
+---
 
 ### Attribute management
 
@@ -919,6 +1409,10 @@ The display of rights is done with the command `ls -l`. It is the last 9 charact
   1  2  3       4     5
 ```
 
+---
+
+### Attribute management
+
 | Part |	Description                                                   |
 |-----|---------------------------------------------------------------|
 | 1   | Owner (**u**ser) permissions, here `rwx`                      |
@@ -927,11 +1421,17 @@ The display of rights is done with the command `ls -l`. It is the last 9 charact
 | 4   | File owner                                                    |
 | 5   | Group owner of the file                                       |
 
+---
+
+### Attribute management
+
 By default, the _owner_ of a file is the one who creates it. The _group_ of the file is the group of the owner who created the file. The _others_ are those which are not concerned by the previous cases.
 
 The attributes are changed with the `chmod` command.
 
 Only the administrator and the owner of a file can change the rights of a file.
+
+---
 
 #### `chmod` command
 
@@ -945,13 +1445,23 @@ chmod [option] mode file
 |--------|------------------------------------------------------------------------|
 | `-R`   |  Recursively change the permissions of the directory and all files under the directory. |
 
-!!! Warning
+---
 
-    The rights of files and directories are not dissociated. For some operations, it will be necessary to know the rights of the directory containing the file. A write-protected file can be deleted by another user as long as the rights of the directory containing it allow this user to perform this operation.
+#### `chmod` command
+
+<div class="warning">
+
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+The rights of files and directories are not dissociated. For some operations, it will be necessary to know the rights of the directory containing the file. A write-protected file can be deleted by another user as long as the rights of the directory containing it allow this user to perform this operation.
+
+</div>
 
 The mode indication can be an octal representation (e.g. `744`) or a symbolic representation ([`ugoa`][`+=-`][`rwxst`]).
 
-##### Octal （or number）representation：
+---
+
+##### Octal (or number) representation
 
 | Number | Description      |
 | :---:  |      ---         |
@@ -962,15 +1472,31 @@ The mode indication can be an octal representation (e.g. `744`) or a symbolic re
 
 Add the three numbers together to get one user type permission. E.g. **755=rwxr-xr-x**.
 
+---
+
+##### Octal (or number) representation
+
 ![Octal representation](images/07-file-systems-011.png)
 
 ![Rights 777](images/07-file-systems-012.png)
 
+---
+
+##### Octal (or number) representation
+
 ![Rights 741](images/07-file-systems-013.png)
 
-!!! info
+<div class="info">
 
-    Sometimes you will see `chmod 4755`. The number 4 here refers to the special permission **set uid**. Special permissions will not be expanded here for the moment, just as a basic understanding.
+<i class="fa info-icon fa-circle-info fa-pull-left fa-2x"></i>
+
+Sometimes you will see `chmod 4755`. The number 4 here refers to the special permission **set uid**. Special permissions will not be expanded here for the moment, just as a basic understanding.
+
+</div>
+
+---
+
+##### Octal (or number) representation
 
 ```
 [root]# ls -l /tmp/fil*
@@ -980,10 +1506,12 @@ Add the three numbers together to get one user type permission. E.g. **755=rwxr-
 
 [root]# chmod 741 /tmp/file1
 [root]# chmod -R 744 /tmp/file2
-[root]# ls -l /tmp/fic*
+[root]# ls -l /tmp/fil*
 -rwxr----x 1 root root … /tmp/file1
 -rwxr--r-- 1 root root … /tmp/file2
 ```
+
+---
 
 ##### symbolic representation
 
@@ -997,16 +1525,22 @@ This method can be considered as a "literal" association between a user type, an
 [root]# chmod -R o=r /tmp/file3
 ```
 
+---
+
 ## Default rights and mask
 
 When a file or directory is created, it already has permissions.
 
 * For a directory: `rwxr-xr-x` or _755_.
-* For a file: `rw-r-r-` or _644_.
+* For a file: `rw-r--r--` or _644_.
 
 This behavior is defined by the **default mask**.
 
 The principle is to remove the value defined by the mask at maximum rights without the execution right.
+
+---
+
+## Default rights and mask
 
 For a directory :
 
@@ -1016,16 +1550,26 @@ For a file, the execution rights are removed:
 
 ![Default rights of a file](images/07-file-systems-018.png)
 
-!!! info
+---
 
-    The `/etc/login.defs` file defines the default UMASK, with a value of **022**. This means that the permission to create a file is 755 (rwxr-xr-x). However, for the sake of security, GNU/Linux does not have **x** permission for newly created files, this restriction applies to root(uid=0) and ordinary users(uid>=1000).
+## Default rights and mask
 
-    ```bash
-    # root user
-    Shell > touch a.txt
-    Shell > ll
-    -rw-r--r-- 1 root root     0 Oct  8 13:00 a.txt
-    ```
+<div class="info">
+
+<i class="fa info-icon fa-circle-info fa-pull-left fa-2x"></i>
+
+The `/etc/login.defs` file defines the default UMASK, with a value of **022**. This means that the permission to create a file is 755 (rwxr-xr-x). However, for the sake of security, GNU/Linux does not have **x** permission for newly created files, this restriction applies to root(uid=0) and ordinary users(uid>=1000).
+
+```bash
+# root user
+Shell > touch a.txt
+Shell > ll
+-rw-r--r-- 1 root root     0 Oct  8 13:00 a.txt
+```
+
+</div>
+
+---
 
 ### `umask` command
 
@@ -1035,7 +1579,18 @@ The `umask` command allows you to display and modify the mask.
 umask [option] [mode]
 ```
 
+---
+
+### `umask` command
+
+<style scoped>
+code {
+  font-size: 0.55em;
+}
+</style>
+
 Example:
+
 ```
 $ umask 033
 $ umask
@@ -1053,23 +1608,47 @@ $ ls -la  umask_025
 -rw-r---w- 1 rockstar rockstar 0 nov.   4 16:44 umask_025
 ```
 
+---
+
+### `umask` command
+
 | Option |	Description                     |
 |--------|----------------------------------|
 | `-S`   | Symbolic display of file rights. |
 
-!!! Warning
+<div class="warning">
 
-    `umask` does not affect existing files. `umask -S` displays the file rights (without the execute right) of the files that will be created. So, it is not the display of the mask used to subtract the maximum value.
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
 
-!!! Note
+`umask` does not affect existing files. `umask -S` displays the file rights (without the execute right) of the files that will be created. So, it is not the display of the mask used to subtract the maximum value.
 
-    `umask` modifies the mask until the disconnection.
+</div>
 
-!!! info
+---
 
-    The `umask` command belongs to bash's built-in commands, so when you use `man umask`, all built-in commands will be displayed. If you only want to view the help of `umask`, you need to use the `help umask` command.
+### `umask` command
 
-To keep the value, you have to modify the following profile files：
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+`umask` modifies the mask until the disconnection.
+
+</div>
+
+<div class="info">
+
+<i class="fa info-icon fa-circle-info fa-pull-left fa-2x"></i>
+
+The `umask` command belongs to bash's built-in commands, so when you use `man umask`, all built-in commands will be displayed. If you only want to view the help of `umask`, you need to use the `help umask` command.
+
+</div>
+
+---
+
+### `umask` command
+
+To keep the value, you have to modify the following profile files:
 
 For all users:
 
@@ -1080,26 +1659,22 @@ For a particular user:
 
 * `~/.bashrc`
 
+---
+
+### `umask` command
+
 When the above file is written, it actually overrides the **UMASK** parameter of `/etc/login.defs`. If you want to improve the security of the operating system, you can set umask to **027** or **077**.
 
 ---
-#
 
-<div class="columns">
-<div>
-
-
-
-</div>
-<div>
-<br/>
-<br/>
-<br/>
 <br/>
 <br/>
 <br/>
 
-[Next Chapter](./08-process.html)
+# Questions ?
 
-</div>
-</div>
+<br/>
+<br/>
+<br/>
+
+<i class="button">[Next Chapter](./08-process.html)</i>

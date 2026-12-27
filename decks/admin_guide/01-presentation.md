@@ -52,7 +52,7 @@ In this chapter you will learn about GNU/Linux distributions.
 [Market Share](#market-share)
 [Architectural design](#architectural-design)
 [Multi-task](#multi-task)
-[The GNU/Linux philosopy](#the-unixlinux-philosophy)
+[The GNU/Linux philosophy](#the-unixlinux-philosophy)
 [The GNU/Linux distributions](#the-gnulinux-distributions)
 
 </div>
@@ -200,9 +200,9 @@ UNIX is still relevant today (HP-UX, AIX, Solaris, etc.).
 
 #### Linux
 
-**1997**: The KDE desktop environment is created. It is based on the Qt component library and the C++ development language.
+**1996**: The KDE desktop environment is created. It is based on the Qt component library and the C++ development language.
 
-**1999**: The GNOME desktop environment is created. It is based on the GTK+ component library.
+**1997**: The GNOME desktop environment is created. It is based on the GTK+ component library.
 
 ---
 
@@ -417,7 +417,7 @@ There are many graphic environments such as **GNOME**, **KDE**, **LXDE**, **XFCE
 
 <i class="fa-pull-left fa-border">![w:200 opacity:50%](./images/desktop.png)</i>
 
-So why is there so little enthusiasm for Linux, when this system is practically **virus free**? Could it be because so many editors (Adobe) and manufacturers (Nvidia) do not play the free game and do not provide a version of their software or **drivers** for GNU/Linux? Perhaps it's fear of change, or the difficulty of finding where to buy a Linux computer, or too few games distributed under Linux. That last excuse at least shouldn't be true for long, with the advent of the game engine Steam for Linux.
+So why is there so little enthusiasm for Linux, when this system is **less targeted by viruses**? Could it be because so many editors (Adobe) and manufacturers (Nvidia) do not play the free game and do not provide a version of their software or **drivers** for GNU/Linux? Perhaps it's fear of change, or the difficulty of finding where to buy a Linux computer, or too few games distributed under Linux. That last excuse at least shouldn't be true for long, with the advent of the game engine Steam for Linux.
 
 ---
 
@@ -581,8 +581,8 @@ There are several types of shells available and configurable on a platform or ac
 
 :heavy_check_mark: An operating system is a set of programs for managing the available resources of a computer:
 
-[ ] True
-[ ] False
+- <input type="checkbox" onclick="this.blur()"> True
+- <input type="checkbox" onclick="this.blur()"> False
 
 ---
 
@@ -590,10 +590,10 @@ There are several types of shells available and configurable on a platform or ac
 
 :heavy_check_mark: The operating system is necessary to:
 
-[ ] Manage physical and virtual memory
-[ ] Allow direct access to peripherals
-[ ] Subcontract the management of tasks to the processor
-[ ] Collect information about the programs used or in use
+- <input type="checkbox" onclick="this.blur()"> Manage physical and virtual memory
+- <input type="checkbox" onclick="this.blur()"> Allow direct access to peripherals
+- <input type="checkbox" onclick="this.blur()"> Subcontract the management of tasks to the processor
+- <input type="checkbox" onclick="this.blur()"> Collect information about the programs used or in use
 
 ---
 
@@ -601,11 +601,11 @@ There are several types of shells available and configurable on a platform or ac
 
 :heavy_check_mark: Among these personalities, which ones participated in the development of UNIX:
 
-[ ] Linus Torvalds
-[ ] Ken Thompson
-[ ] Lionel Richie
-[ ] Brian Kernighan
-[ ] Andrew Stuart Tanenbaum
+- <input type="checkbox" onclick="this.blur()"> Linus Torvalds
+- <input type="checkbox" onclick="this.blur()"> Ken Thompson
+- <input type="checkbox" onclick="this.blur()"> Lionel Richie
+- <input type="checkbox" onclick="this.blur()"> Brian Kernighan
+- <input type="checkbox" onclick="this.blur()"> Andrew Stuart Tanenbaum
 
 ---
 
@@ -613,11 +613,11 @@ There are several types of shells available and configurable on a platform or ac
 
 :heavy_check_mark: The original nationality of Linus Torvalds, creator of the Linux kernel, is:
 
-[ ] Swedish
-[ ] Finnish
-[ ] Norwegian
-[ ] Flemish
-[ ] French  
+- <input type="checkbox" onclick="this.blur()"> Swedish
+- <input type="checkbox" onclick="this.blur()"> Finnish
+- <input type="checkbox" onclick="this.blur()"> Norwegian
+- <input type="checkbox" onclick="this.blur()"> Flemish
+- <input type="checkbox" onclick="this.blur()"> French
 
 ---
 
@@ -625,10 +625,10 @@ There are several types of shells available and configurable on a platform or ac
 
 :heavy_check_mark: Which of the following distributions is the oldest:
 
-[ ] Debian
-[ ] Slackware
-[ ] Red Hat
-[ ] Arch
+- <input type="checkbox" onclick="this.blur()"> Debian
+- <input type="checkbox" onclick="this.blur()"> Slackware
+- <input type="checkbox" onclick="this.blur()"> Red Hat
+- <input type="checkbox" onclick="this.blur()"> Arch
 
 ---
 
@@ -636,12 +636,12 @@ There are several types of shells available and configurable on a platform or ac
 
 :heavy_check_mark: Is the Linux kernel:
 
-[ ] Multi-tasking
-[ ] Multi-user
-[ ] Multi-processor
-[ ] Multi-core
-[ ] Cross-platform
-[ ] Op
+- <input type="checkbox" onclick="this.blur()"> Multi-tasking
+- <input type="checkbox" onclick="this.blur()"> Multi-user
+- <input type="checkbox" onclick="this.blur()"> Multi-processor
+- <input type="checkbox" onclick="this.blur()"> Multi-core
+- <input type="checkbox" onclick="this.blur()"> Cross-platform
+- <input type="checkbox" onclick="this.blur()"> Open
 
 ---
 
@@ -649,8 +649,8 @@ There are several types of shells available and configurable on a platform or ac
 
 :heavy_check_mark: Is free software necessarily open-source?
 
-[ ] True
-[ ] False
+- <input type="checkbox" onclick="this.blur()"> True
+- <input type="checkbox" onclick="this.blur()"> False
 
 ---
 
@@ -658,8 +658,8 @@ There are several types of shells available and configurable on a platform or ac
 
 :heavy_check_mark: Is open-source software necessarily free?
 
-[ ] True
-[ ] False
+- <input type="checkbox" onclick="this.blur()"> True
+- <input type="checkbox" onclick="this.blur()"> False
 
 ---
 
@@ -667,11 +667,11 @@ There are several types of shells available and configurable on a platform or ac
 
 :heavy_check_mark: Which of the following is not a shell:
 
-[ ] Jason
-[ ] Jason-Bourne shell (jbsh)
-[ ] Bourne-Again shell (bash)
-[ ] C shell (csh)
-[ ] Korn shell (ksh)
+- <input type="checkbox" onclick="this.blur()"> Jason
+- <input type="checkbox" onclick="this.blur()"> Jason-Bourne shell (jbsh)
+- <input type="checkbox" onclick="this.blur()"> Bourne-Again shell (bash)
+- <input type="checkbox" onclick="this.blur()"> C shell (csh)
+- <input type="checkbox" onclick="this.blur()"> Korn shell (ksh)
 
 ---
 <br/>

@@ -21,38 +21,23 @@ footer: '**Rocky Linux Academy > Admin Guide > Backup and Restore**'
 
 ## Rocky Linux Admin Guide
 
+In this chapter you will learn how to back up and restore your data with Linux.
+
 </div>
 
 ---
-<br/>
 
-# <i class="fa-solid fa-trophy"></i> Objectives
+## Objectives
 
-In this chapter you will learn how to .
-
-:heavy_check_mark: ;
-:heavy_check_mark: ;
-:heavy_check_mark: .
-
----
-<br/>
-
-# Plan
-
-* [](#4)
-  
----
-
-
-In this chapter you will learn how to back up and restore your data with Linux.
-
-****
-
-**Objectives**: In this chapter, future Linux administrators will learn how to:
+In this chapter, future Linux administrators will learn how to:
 
 :heavy_check_mark: use the `tar` and `cpio` command to make a backup;   
 :heavy_check_mark: check their backups and restore data;   
 :heavy_check_mark: compress or decompress their backups.
+
+---
+
+## Objectives
 
 :checkered_flag: **backup**, **restore**, **compression**
 
@@ -61,13 +46,48 @@ In this chapter you will learn how to back up and restore your data with Linux.
 
 **Reading time**: 40 minutes
 
-****
+---
 
-!!! Note
+![bg opacity:.5](../assets/rocky_linux_logo.svg)
 
-    Throughout this chapter the command structures use "device" to specify both a target location for backup, and the source location when restoring. The device can be either external media or a local file. You should get a feel for this as the chapter unfolds, but you can always refer back to this note for clarification if you need to.
+<div class="plan_header">
+
+## Plan
+
+<div class="columns plan">
+<div>
+
+[Introduction](#introduction)
+[Generalities](#generalities)
+[Tape ArchiveR - `tar`](#tape-archiver---tar)
+[CoPy Input Output - `cpio`](#copy-input-output---cpio)
+[Compression - decompression utilities](#compression---decompression-utilities)
+
+</div>
+<div>
+
+</div>
+</div>
+
+</div>
+
+---
+
+## Introduction
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+Throughout this chapter the command structures use "device" to specify both a target location for backup, and the source location when restoring. The device can be either external media or a local file. You should get a feel for this as the chapter unfolds, but you can always refer back to this note for clarification if you need to.
+
+</div>
 
 The backup will answer a need to conserve and restore data in a sure and effective way.
+
+---
+
+## Introduction
 
 The backup allows you to protect yourself from the following:
 
@@ -79,7 +99,13 @@ No system is infallible, no human is infallible, so to avoid losing data, it mus
 
 The backup media should be kept in another room (or building) than the server so that a disaster does not destroy the server and the backups.
 
+---
+
+## Introduction
+
 In addition, the administrator must regularly check that the media are still readable.
+
+---
 
 ## Generalities
 
@@ -90,7 +116,15 @@ There are two principles, the **backup** and the **archive**.
 
 These operations consist of saving information in a file, on a peripheral or a supported media (tapes, disks, ...).
 
+---
+
 ### The process
+
+<style scoped>
+li {
+  font-size: .8em;
+}
+</style>
 
 Backups require a lot of discipline and rigor from the system administrator. It is necessary to ask the following questions:
 
@@ -104,6 +138,8 @@ Backups require a lot of discipline and rigor from the system administrator. It 
 * Where to store it?
 * How long will it be kept?
 
+---
+
 ### Backup methods
 
 * **Complete**: one or more **filesystems** are backed up (kernel, data, utilities, ...).
@@ -111,14 +147,22 @@ Backups require a lot of discipline and rigor from the system administrator. It 
 * **Differential**: only files modified since the last **complete** backup are backed up.
 * **Incremental**: only files modified since the last backup are backed up.
 
+---
+
 ### Periodicity
 
 * **Pre-current**: at a given time (before a system update, ...).
 * **Periodic**: Daily, weekly, monthly, ...
 
-!!! Tip
+<div class="tip">
 
-    Before a system change, it can be useful to make a backup. However, there is no point in backing up data every day that is only changed every month.
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
+
+Before a system change, it can be useful to make a backup. However, there is no point in backing up data every day that is only changed every month.
+
+</div>
+
+---
 
 ### Restoration methods
 
@@ -129,9 +173,19 @@ Depending on the utilities available, it will be possible to perform several typ
 
 It is possible to restore a whole backup, but it is also possible to restore only a part of it. However, when restoring a directory, the files created after the backup are not deleted.
 
-!!! Tip
+---
 
-    To recover a directory as it was at the time of the backup, it is necessary to completely delete its contents before launching the restoration.
+### Restoration methods
+
+<div class="tip">
+
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
+
+To recover a directory as it was at the time of the backup, it is necessary to completely delete its contents before launching the restoration.
+
+</div>
+
+---
 
 ### The tools
 
@@ -143,6 +197,10 @@ There are many utilities to make backups.
 
 The commands we will use here are `tar` and `cpio`.
 
+---
+
+### The tools
+
 * `tar`:
   * easy to use;
   * allows adding files to an existing backup.
@@ -152,9 +210,19 @@ The commands we will use here are `tar` and `cpio`.
   * skips damaged files;
   * complete file system.
 
-!!! Note
+---
 
-    These commands save in a proprietary and standardized format.
+### The tools
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+These commands save in a proprietary and standardized format.
+
+</div>
+
+---
 
 ### Naming convention
 
@@ -165,13 +233,27 @@ The use of a naming convention makes it possible to quickly target the contents 
 * options used;
 * date.
 
-!!! Tip
+<div class="tip">
 
-    The name of the backup must be an explicit name.
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
 
-!!! Note
+The name of the backup must be an explicit name.
 
-    The notion of extension under Linux does not exist. In other words, our use of extensions here is for the human operator. If the systems administrator sees a `.tar.gz` or `.tgz` file extension, for instance, then he knows how to deal with the file.
+</div>
+
+---
+
+### Naming convention
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+The notion of extension under Linux does not exist. In other words, our use of extensions here is for the human operator. If the systems administrator sees a `.tar.gz` or `.tgz` file extension, for instance, then he knows how to deal with the file.
+
+</div>
+
+---
 
 ### Contents of a backup
 
@@ -184,9 +266,19 @@ A backup generally contains the following elements:
 * the permissions;
 * access date.
 
-!!! Note
+---
 
-    The `inode` number is missing.
+### Contents of a backup
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+The `inode` number is missing.
+
+</div>
+
+---
 
 ### Storage modes
 
@@ -194,6 +286,8 @@ There are two different storage modes:
 
 * file on disk;
 * device.
+
+---
 
 ## Tape ArchiveR - `tar`
 
@@ -203,6 +297,8 @@ It is possible to extract all or part of a backup.
 
 `tar` implicitly backs up in relative mode even if the path of the information to be backed up is mentioned in absolute mode. However, backups and restores in absolute mode are possible.
 
+---
+
 ### Restoration guidelines
 
 The right questions to ask are:
@@ -211,17 +307,29 @@ The right questions to ask are:
 * where: the place where the data will be restored;
 * how: absolute or relative.
 
-!!! Warning
+<div class="warning">
 
-    Before a restoration, it is important to take time to think about and determine the most appropriate method to avoid mistakes.
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+Before a restoration, it is important to take time to think about and determine the most appropriate method to avoid mistakes.
+
+</div>
+
+---
+
+### Restoration guidelines
 
 Restorations are usually performed after a problem has occurred that needs to be resolved quickly. A poor restoration can, in some cases, make the situation worse.
+
+---
 
 ### Backing up with `tar`
 
 The default utility for creating backups on UNIX systems is the `tar` command. These backups can be compressed by `bzip2`, `xz`, `lzip`, `lzma`, `lzop`, `gzip`, `compress` or `zstd`.
 
 `tar` allows you to extract a single file or a directory from a backup, view its contents or validate its integrity.
+
+---
 
 #### Estimate the size of a backup
 
@@ -236,13 +344,29 @@ $ tar cjf - /directory/to/backup/ | wc -c
 428
 ```
 
-!!! Warning
+<div class="warning">
 
-    Beware, the presence of "-" in the command line disturbs `zsh`. Switch to `bash`!
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+Beware, the presence of "-" in the command line disturbs `zsh`. Switch to `bash`!
+
+</div>
+
+---
 
 #### Naming convention for a `tar` backup
 
 Here is an example of a naming convention for a `tar` backup, knowing that the date is to be added to the name.
+
+---
+
+#### Naming convention for a `tar` backup
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
 
 | keys    | Files   | Suffix           | Observation                                  |
 |---------|---------|------------------|----------------------------------------------|
@@ -253,6 +377,8 @@ Here is an example of a naming convention for a `tar` backup, knowing that the d
 | `cvfPz` | `/home` | `home.A.tar.gz`  | `home` in absolute mode, _gzip_ compression  |
 | `cvfPj` | `/home` | `home.A.tar.bz2` | `home` in absolute mode, _bzip2_ compression |
 | …       |         |                  |                                        |
+
+---
 
 #### Create a backup
 
@@ -270,6 +396,9 @@ Example:
 [root]# tar cvf /backups/home.133.tar /home/
 ```
 
+---
+
+##### Create a backup in relative mode
 
 | Key | Description                                            |
 |-----|--------------------------------------------------------|
@@ -277,9 +406,15 @@ Example:
 | `v` | Displays the name of the processed files.              |
 | `f` | Allows you to specify the name of the backup (medium). |
 
-!!! Tip
+<div class="tip">
 
-    The hyphen (`-`) in front of the `tar` keys is not necessary!
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
+
+The hyphen (`-`) in front of the `tar` keys is not necessary!
+
+</div>
+
+---
 
 ##### Create a backup in absolute mode
 
@@ -299,10 +434,19 @@ Example:
 |-----|-----------------------------------|
 | `P` |	Create a backup in absolute mode. |
 
+---
 
-!!! Warning
+##### Create a backup in absolute mode
 
-    With the `P` key, the path of the files to be backed up must be entered as **absolute**. If the two conditions (key `P` and path **absolute**) are not indicated, the backup is in relative mode.
+<div class="warning">
+
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+With the `P` key, the path of the files to be backed up must be entered as **absolute**. If the two conditions (key `P` and path **absolute**) are not indicated, the backup is in relative mode.
+
+</div>
+
+---
 
 ##### Creating a compressed backup with `gzip`
 
@@ -316,14 +460,27 @@ $ tar cvzf backup.tar.gz dirname/
 |-----|----------------------------------|
 | `z` |	Compresses the backup in _gzip_. |
 
+<div class="note">
 
-!!! Note
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
 
-    The `.tgz` extension is an equivalent extension to `.tar.gz`.
+The `.tgz` extension is an equivalent extension to `.tar.gz`.
 
-!!! Note
+</div>
 
-    Keeping the `cvf` (`tvf` or `xvf`) keys unchanged for all backup operations and simply adding the compression key to the end of the keys makes the command easier to understand (e.g., `cvfz` or `cvfj`, etc.).
+---
+
+##### Creating a compressed backup with `gzip`
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+Keeping the `cvf` (`tvf` or `xvf`) keys unchanged for all backup operations and simply adding the compression key to the end of the keys makes the command easier to understand (e.g., `cvfz` or `cvfj`, etc.).
+
+</div>
+
+---
 
 ##### Creating a compressed backup with `bzip`
 
@@ -337,9 +494,15 @@ $ tar cvfj backup.tar.bz2 dirname/
 |-----|-----------------------------------|
 | `j` |	Compresses the backup in _bzip2_. |
 
-!!! Note
+<div class="note">
 
-    The `.tbz` and `.tb2` extensions are equivalent to `.tar.bz2` extensions.
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+The `.tbz` and `.tb2` extensions are equivalent to `.tar.bz2` extensions.
+
+</div>
+
+---
 
 ##### Compression `compress`, `gzip`, `bzip2`, `lzip` and `xz`
 
@@ -352,6 +515,8 @@ Here is a ranking of the compression of a set of text files, from least to most 
 - bzip2 (`.tar.bz2`)
 - lzip (`.tar.lz`)
 - xz (`.tar.xz`)
+
+---
 
 #### Add a file or directory to an existing backup
 
@@ -373,26 +538,48 @@ Adding a directory is similar. Here add `dirtoadd` to `backup_name.tar`:
 $ tar rvf backup_name.tar dirtoadd
 ```
 
+---
+
+#### Add a file or directory to an existing backup
+
 | Key | Description                                                                      |
 |-----|----------------------------------------------------------------------------------|
 | `r` |	Adds one or more files at the end of a direct access media backup (hard disk).   |
-| `A` |	Adds one or more files at the end of a backup on sequential access media (tape). |
+| `A` |	Adds the contents of another `tar` backup at the end of the backup. |
 
-!!! Note
+---
 
-    It is not possible to add files or folders to a compressed backup.
+#### Add a file or directory to an existing backup
 
-    ```
-    $ tar rvfz backup.tgz filetoadd
-    tar: Cannot update compressed archives
-    Try `tar --help' or `tar --usage' for more information.
-    ```
+<div class="note">
 
-!!! Note
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
 
-    If the backup was performed in relative mode, add files in relative mode. If the backup was done in absolute mode, add files in absolute mode.
+It is not possible to add files or folders to a compressed backup.
 
-    Mixing modes can cause problems when restoring.
+```
+$ tar rvfz backup.tgz filetoadd
+tar: Cannot update compressed archives
+Try `tar --help' or `tar --usage' for more information.
+```
+
+</div>
+
+---
+
+#### Add a file or directory to an existing backup
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+If the backup was performed in relative mode, add files in relative mode. If the backup was done in absolute mode, add files in absolute mode.
+
+Mixing modes can cause problems when restoring.
+
+</div>
+
+---
 
 #### List the contents of a backup
 
@@ -405,6 +592,10 @@ tar t[key(s)] [device]
 | Key |	Description                                           |
 |-----|-------------------------------------------------------|
 | `t` |	Displays the content of a backup (compressed or not). |
+
+---
+
+#### List the contents of a backup
 
 Examples:
 
@@ -420,13 +611,27 @@ When the number of files in a backup becomes large, it is possible to _pipe_ the
 $ tar tvf backup.tar | less
 ```
 
-!!! Tip
+---
 
-    To list or retrieve the contents of a backup, it is not necessary to mention the compression algorithm used when the backup was created. That is, a `tar tvf` is equivalent to `tar tvfj`, to read the contents, and a `tar xvf` is equivalent to `tar xvfj`, to extract.
+#### List the contents of a backup
 
-!!! Tip
+<div class="tip">
 
-    Always check the contents of a backup.
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
+
+To list or retrieve the contents of a backup, it is not necessary to mention the compression algorithm used when the backup was created. That is, a `tar tvf` is equivalent to `tar tvfj`, to read the contents, and a `tar xvf` is equivalent to `tar xvfj`, to extract.
+
+</div>
+
+<div class="tip">
+
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
+
+Always check the contents of a backup.
+
+</div>
+
+---
 
 #### Check the integrity of a backup
 
@@ -442,20 +647,32 @@ The integrity of a backup can be tested with the key `d` after its creation:
 $ tar vfd file_name.tar dir/
 ```
 
-!!! Tip
+---
 
-    By adding a second `v` to the previous key, you will get the list of archived files as well as the differences between the archived files and those present in the file system.
+#### Check the integrity of a backup
 
-    ```
-    $ tar vvfd  /tmp/quodlibet.tar .quodlibet/
-    drwxr-x--- rockstar/rockstar     0 2021-05-21 00:11 .quodlibet/
-    -rw-r--r-- rockstar/rockstar     0 2021-05-19 00:59 .quodlibet/queue
-    […]
-    -rw------- rockstar/rockstar  3323 2021-05-21 00:11 .quodlibet/config
-    .quodlibet/config: Mod time differs
-    .quodlibet/config: Size differs
-    […]
-    ```
+<div class="tip">
+
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
+
+By adding a second `v` to the previous key, you will get the list of archived files as well as the differences between the archived files and those present in the file system.
+
+```
+$ tar vvfd  /tmp/quodlibet.tar .quodlibet/
+drwxr-x--- rockstar/rockstar     0 2021-05-21 00:11 .quodlibet/
+-rw-r--r-- rockstar/rockstar     0 2021-05-19 00:59 .quodlibet/queue
+[…]
+-rw------- rockstar/rockstar  3323 2021-05-21 00:11 .quodlibet/config
+.quodlibet/config: Mod time differs
+.quodlibet/config: Size differs
+[…]
+```
+
+</div>
+
+---
+
+#### Check the integrity of a backup
 
 The `W` key is also used to compare the content of an archive against the filesystem:
 
@@ -468,6 +685,10 @@ Verify 1/file2
 Verify 1/file3
 ```
 
+---
+
+#### Check the integrity of a backup
+
 The verification with the `W` key cannot be done with a compressed archive. The key `d` must be used:
 
 ```
@@ -475,9 +696,11 @@ $ tar dfz file_name.tgz
 $ tar dfj file_name.tar.bz2
 ```
 
+---
+
 #### Extract (_untar_) a backup
 
-Extract (_untar]_) a ``*.tar`` backup is done with the `xvf` keys:
+Extract (_untar_) a `*.tar` backup is done with the `xvf` keys:
 
 Extract the `etc/exports` file from the `/savings/etc.133.tar` backup into the `etc` directory of the active directory:
 
@@ -491,22 +714,33 @@ Extract all files from the compressed backup `/backups/home.133.tar.bz2` into th
 [root]# tar xvfj /backups/home.133.tar.bz2
 ```
 
+---
+
+#### Extract (_untar_) a backup
+
 Extract all files from the backup `/backups/etc.133.P.tar` to their original directory:
 
 ```
 $ tar xvfP /backups/etc.133.P.tar
 ```
 
-!!! Warning
+<div class="warning">
 
-    Go to the right place.
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
 
-    Check the contents of the backup.
+Go to the right place.
+
+Check the contents of the backup.
+
+</div>
+
+---
+
+#### Extract (_untar_) a backup
 
 | Key | 	Description                                       |
 |------|----------------------------------------------------|
 | `x`  |	Extract files from the backup, compressed or not. |
-
 
 Extracting a _tar-gzipped_ (`*.tar.gz`) backup is done with the `xvfz` keys:
 
@@ -520,13 +754,27 @@ Extracting a _tar-bzipped_ (`*.tar.bz2`) backup is done with the `xvfj` keys:
 $ tar xvfj backup.tar.bz2
 ```
 
-!!! Tip
+---
 
-    To extract or list the contents of a backup, it is not necessary to mention the compression algorithm used to create the backup. That is, a `tar xvf` is equivalent to `tar xvfj`, to extract the contents, and a `tar tvf` is equivalent to `tar tvfj`, to list.
+#### Extract (_untar_) a backup
 
-!!! Warning
+<div class="tip">
 
-    To restore the files in their original directory (key `P` of a `tar xvf`), you must have generated the backup with the absolute path. That is, with the `P` key of a `tar cvf`.
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
+
+To extract or list the contents of a backup, it is not necessary to mention the compression algorithm used to create the backup. That is, a `tar xvf` is equivalent to `tar xvfj`, to extract the contents, and a `tar tvf` is equivalent to `tar tvfj`, to list.
+
+</div>
+
+<div class="warning">
+
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+To restore the files in their original directory (key `P` of a `tar xvf`), you must have generated the backup with the absolute path. That is, with the `P` key of a `tar cvf`.
+
+</div>
+
+---
 
 ##### Extract only a file from a _tar_ backup
 
@@ -542,6 +790,8 @@ The previous command extracts only the `/path/to/file` file from the `backup.tar
 $ tar xvfz backup.tar.gz /path/to/file
 $ tar xvfj backup.tar.bz2 /path/to/file
 ```
+
+---
 
 ##### Extract a folder from a backup _tar_
 
@@ -559,6 +809,8 @@ $ tar xvfz backup.tar.gz /path/to/dir1/ /path/to/dir2/
 $ tar xvfj backup.tar.bz2 /path/to/dir1/ /path/to/dir2/
 ```
 
+---
+
 ##### Extract a group of files from a _tar_ backup using regular expressions (_regex_)
 
 Specify a _regex_ to extract the files matching the specified selection pattern.
@@ -571,7 +823,9 @@ $ tar xvf backup.tar --wildcards '*.conf'
 
 keys:
 
-  * **--wildcards *.conf** corresponds to files with the extension `.conf`.
+  * `--wildcards '*.conf'` corresponds to files with the extension `.conf`.
+
+---
 
 ## _CoPy Input Output_ - `cpio`
 
@@ -586,15 +840,25 @@ To perform a backup with `cpio`, you have to specify a list of files to backup.
 
 This list is provided with the commands `find`, `ls` or `cat`.
 
+---
+
+## _CoPy Input Output_ - `cpio`
+
 * `find` : browse a tree, recursive or not;
 * `ls` : list a directory, recursive or not;
 * `cat` : reads a file containing the trees or files to be saved.
 
-!!! Note
+<div class="note">
 
-    `ls` cannot be used with `-l` (details) or `-R` (recursive).
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
 
-    It requires a simple list of names.
+`ls` cannot be used with `-l` (details) or `-R` (recursive).
+
+It requires a simple list of names.
+
+</div>
+
+---
 
 ### Create a backup with `cpio` command
 
@@ -612,6 +876,10 @@ With a redirection of the output of `cpio`:
 $ find /etc | cpio -ov > /backups/etc.cpio
 ```
 
+---
+
+### Create a backup with `cpio` command
+
 Using the name of a backup media:
 
 ```
@@ -623,6 +891,10 @@ The result of the `find` command is sent as input to the `cpio` command via a _p
 Here, the `find /etc` command returns a list of files corresponding to the contents of the `/etc` directory (recursively) to the `cpio` command, which performs the backup.
 
 Do not forget the `>` sign when saving or the `F save_name_cpio`.
+
+---
+
+### Create a backup with `cpio` command
 
 | Options |	Description                                    |
 |---------|------------------------------------------------|
@@ -636,10 +908,16 @@ Backup to a media:
 $ find /etc | cpio -ov > /dev/rmt0
 ```
 
+---
+
+### Create a backup with `cpio` command
+
 The support can be of several types:
 
 * tape drive: `/dev/rmt0`;
 * a partition: `/dev/sda5`, `/dev/hda5`, etc.
+
+---
 
 ### Type of backup
 
@@ -650,22 +928,30 @@ $ cd /
 $ find etc | cpio -o > /backups/etc.cpio
 ```
 
+---
+
 #### Backup with absolute path
 
 ```
 $ find /etc | cpio -o > /backups/etc.A.cpio
 ```
 
-!!! Warning
+<div class="warning">
 
-    If the path specified in the `find` command is **absolute**, then the backup will be performed in **absolute**.
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
 
-    If the path indicated in the `find` command is **relative**, then the backup will be done in **relative**.
+If the path specified in the `find` command is **absolute**, then the backup will be performed in **absolute**.
+
+If the path indicated in the `find` command is **relative**, then the backup will be done in **relative**.
+
+</div>
+
+---
 
 ### Add to a backup
 
 ```
-[files command |] cpio {-o| --create} -A [-options] [<fic-list] {F|>device}
+[files command |] cpio {-o| --create} -A [-options] [<file-list] {F|>device}
 ```
 
 Example:
@@ -676,17 +962,23 @@ $ find /etc/shadow | cpio -o -AF SystemFiles.A.cpio
 
 Adding files is only possible on direct access media.
 
+---
+
+### Add to a backup
+
 | Option | Description                                 |
 |--------|---------------------------------------------|
 | `-A`   | Adds one or more files to a backup on disk. |
 | `-F`   | Designates the backup to be modified.       |
+
+---
 
 ### Compressing a backup
 
 * Save **then** compress
 
 ```
-$ find /etc | cpio  –o > etc.A.cpio
+$ find /etc | cpio  -o > /backups/etc.A.cpio
 $ gzip /backups/etc.A.cpio
 $ ls /backups/etc.A.cpio*
 /backups/etc.A.cpio.gz
@@ -695,8 +987,12 @@ $ ls /backups/etc.A.cpio*
 * Save **and** compress
 
 ```
-$ find /etc | cpio –o | gzip > /backups/etc.A.cpio.gz
+$ find /etc | cpio -o | gzip > /backups/etc.A.cpio.gz
 ```
+
+---
+
+### Compressing a backup
 
 There is no option, unlike the `tar` command, to save and compress at the same time.
 So it is done in two steps: saving and compressing.
@@ -705,12 +1001,14 @@ The syntax of the first method is easier to understand and remember, because it 
 
 For the first method, the backup file is automatically renamed by the `gzip` utility which adds `.gz` to the end of the file name. Similarly, the `bzip2` utility automatically adds `.bz2`.
 
+---
+
 ### Read the contents of a backup
 
 Syntax of the `cpio` command to read the contents of a _cpio_ backup:
 
 ```
-cpio -t [-options] [<fic-list]
+cpio -t [-options] [<file-list]
 ```
 
 Example:
@@ -718,6 +1016,10 @@ Example:
 ```
 $ cpio -tv </backups/etc.152.cpio | less
 ```
+
+---
+
+### Read the contents of a backup
 
 | Options |	Description               |
 |---------|---------------------------|
@@ -727,6 +1029,8 @@ $ cpio -tv </backups/etc.152.cpio | less
 After making a backup, you need to read its contents to be sure that there were no errors.
 
 In the same way, before performing a restore, you must read the contents of the backup that will be used.
+
+---
 
 ### Restore a backup
 
@@ -742,6 +1046,16 @@ Example:
 $ cpio -iv </backups/etc.152.cpio | less
 ```
 
+---
+
+### Restore a backup
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
+
 | Options                      | Description                                                         |
 |------------------------------|---------------------------------------------------------------------|
 | `-i`                         | Restore a complete backup.                                          |
@@ -750,18 +1064,30 @@ $ cpio -iv </backups/etc.152.cpio | less
 | `-u`                         | Replaces all files even if they exist.                              |
 | `--no-absolute-filenames`    | Allows to restore a backup made in absolute mode in a relative way. |
 
-!!! Warning
+---
 
-    By default, at the time of restoration, files on the disk whose last modification date is more recent or equal to the date of the backup are not restored (in order to avoid overwriting recent information with older information).
+### Restore a backup
 
-    The `u` option, on the other hand, allows you to restore older versions of the files.
+<div class="warning">
+
+<i class="fa warning-icon fa-exclamation-circle fa-pull-left fa-2x"></i>
+
+By default, at the time of restoration, files on the disk whose last modification date is more recent or equal to the date of the backup are not restored (in order to avoid overwriting recent information with older information).
+
+The `u` option, on the other hand, allows you to restore older versions of the files.
+
+</div>
+
+---
+
+### Restore a backup
 
 Examples:
 
 * Absolute restoration of an absolute backup
 
 ```
-$ cpio –ivF home.A.cpio
+$ cpio -ivF home.A.cpio
 ```
 
 * Absolute restoration on an existing tree structure
@@ -769,8 +1095,12 @@ $ cpio –ivF home.A.cpio
 The `u` option allows you to overwrite existing files at the location where the restore takes place.
 
 ```
-$ cpio –iuvF home.A.cpio
+$ cpio -iuvF home.A.cpio
 ```
+
+---
+
+### Restore a backup
 
 * Restore an absolute backup in relative mode
 
@@ -780,14 +1110,22 @@ The long option `no-absolute-filenames` allows a restoration in relative mode. I
 $ cpio --no-absolute-filenames -divuF home.A.cpio
 ```
 
-!!! Tip
+<div class="tip">
 
-    The creation of directories is perhaps necessary, hence the use of the `d` option
+<i class="fa tip-icon fa-lightbulb fa-pull-left fa-2x"></i>
+
+The creation of directories is perhaps necessary, hence the use of the `d` option
+
+</div>
+
+---
+
+### Restore a backup
 
 * Restore a relative backup
 
 ```
-$ cpio –iv <etc.cpio
+$ cpio -iv <etc.cpio
 ```
 
 * Absolute restoration of a file or directory
@@ -796,9 +1134,11 @@ The restoration of a particular file or directory requires the creation of a lis
 
 ```
 echo "/etc/passwd" > tmp
-cpio –iuE tmp -F etc.A.cpio
+cpio -iuE tmp -F etc.A.cpio
 rm -f tmp
 ```
+
+---
 
 ## Compression - decompression utilities
 
@@ -807,9 +1147,15 @@ Using compression at the time of a backup can have a number of drawbacks:
 * Lengthens the backup time as well as the restore time.
 * It makes it impossible to add files to the backup.
 
-!!! Note
+<div class="note">
 
-    It is therefore better to make a backup and compress it than to compress it during the backup.
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+It is therefore better to make a backup and compress it than to compress it during the backup.
+
+</div>
+
+---
 
 ### Compressing with `gzip`
 
@@ -831,11 +1177,17 @@ usr.tar.gz
 
 The file receives the extension `.gz`.
 
+---
+
+### Compressing with `gzip`
+
 It keeps the same rights and the same last access and modification dates.
 
-### Compressing with `bunzip2`
+---
 
-The `bunzip2` command also compresses data.
+### Compressing with `bzip2`
+
+The `bzip2` command also compresses data.
 
 Syntax of the `bzip2` command:
 
@@ -853,7 +1205,13 @@ usr.cpio.bz2
 
 The file name is given the extension `.bz2`.
 
+---
+
+### Compressing with `bzip2`
+
 Compression by `bzip2` is better than compression by `gzip` but it takes longer to execute.
+
+---
 
 ### Decompressing with `gunzip`
 
@@ -875,20 +1233,26 @@ usr.tar
 
 The file name is truncated by `gunzip` and the extension `.gz` is removed.
 
+---
+
+### Decompressing with `gunzip`
+
 `gunzip` also decompresses files with the following extensions:
 
 * `.z` ;
 * `-z` ;
 * `_z` .
 
+---
+
 ### Decompressing with `bunzip2`
 
 The `bunzip2` command decompresses compressed data.
 
-Syntax of the `bzip2` command:
+Syntax of the `bunzip2` command:
 
 ```
-bzip2 [options] [file ...]
+bunzip2 [options] [file ...]
 ```
 
 Example:
@@ -901,30 +1265,26 @@ usr.cpio
 
 The file name is truncated by `bunzip2` and the extension `.bz2` is removed.
 
+---
+
+### Decompressing with `bunzip2`
+
 `bunzip2` also decompresses the file with the following extensions:
 
-* `-bz` ;
+* `.bz` ;
 * `.tbz2` ;
-* `tbz` .
+* `.tbz` .
 
 ---
-#
 
-<div class="columns">
-<div>
-
-
-
-</div>
-<div>
-<br/>
-<br/>
-<br/>
 <br/>
 <br/>
 <br/>
 
-[Next Chapter](./10-boot.html)
+# Questions ?
 
-</div>
-</div>
+<br/>
+<br/>
+<br/>
+
+<i class="button">[Next Chapter](./10-boot.html)</i>

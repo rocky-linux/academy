@@ -41,7 +41,7 @@ In this chapter you will continue to learn how to work with Ansible.
 
 <i class="fa fa-book"></i> [The variables](#the-variables)
 <i class="fa fa-book"></i> [Loop management](#loop-management)
-<i class="fa fa-book"></i> [Conditionnals](#conditionals)
+<i class="fa fa-book"></i> [Conditionals](#conditionals)
 <i class="fa fa-book"></i> [Managing changes: the `handlers`](#36)
 <i class="fa fa-book"></i> [Asynchronous tasks](#43)
 
