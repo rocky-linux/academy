@@ -89,6 +89,7 @@ html:is(#deck, *) body svg foreignObject section {
   & a { color: var(--mint); text-decoration: underline 1px; text-underline-offset: .2em; }
   & mark { color: var(--amber); }
   & font[color="blue"] { color: #8fd3e8; }
+  & font[color="red"] { color: var(--coral); }
   & code { padding: 0; margin: 0; background: none; color: var(--mint); font-family: "Red Hat Mono", monospace; }
   /* Many slides shrink "code" to fit a long block: the words of the text keep their size */
   & :is(p, li, h1, h2, h3, h4, h5, h6) > code { font-size: .9em !important; }
@@ -110,6 +111,15 @@ html:is(#deck, *) body svg foreignObject section {
   & li li { color: #d3e6dd; }
   & ul ul > li::before { background: none; box-shadow: inset 0 0 0 2px var(--green); }
   & li::marker { color: var(--green); font-weight: 800; }
+
+  /* ---------- Check boxes of the quizzes ---------- */
+  & li:has(> input) { padding-left: .5em; }
+  & li:has(> input)::before { content: none; }
+  & input[type="checkbox"] {
+    appearance: none; width: .95em; height: .95em; margin: 0 .5em 0 -1.45em; vertical-align: -.12em;
+    border: 3px solid var(--moss); border-radius: .2em; font-size: inherit; cursor: pointer;
+  }
+  & input[type="checkbox"]:checked { border-color: var(--green); background: var(--check) center / 80% no-repeat var(--green); }
 
   /* ---------- Tables ---------- */
   & table { margin-top: .6em; }
@@ -163,7 +173,8 @@ html:is(#deck, *) body svg foreignObject section {
 
   /* ---------- Admonitions ---------- */
   & :is(.note, .abstract, .info, .tip, .question, .warning, .danger) {
-    margin: .6em 0 0; padding: .3em .9em .8em; border-radius: 18px; background: var(--rock); color: var(--snow);
+    display: flow-root; margin: .6em 0 0; padding: .3em .9em .8em; border-radius: 18px; background: var(--rock); color: var(--snow);
+    & > :is(ul, ol) { clear: left; }
   }
   & :is(.tip, .question) { background: var(--rock-hot); }
   & .warning { background: #3a2c0c; }

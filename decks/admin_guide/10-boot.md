@@ -21,39 +21,25 @@ footer: '**Rocky Linux Academy > Admin Guide > System Startup**'
 
 ## Rocky Linux Admin Guide
 
+In this chapter you will learn how the system starts.
+
 </div>
 
 ---
-<br/>
 
-# <i class="fa-solid fa-trophy"></i> Objectives
+## Objectives
 
-In this chapter you will learn how to .
-
-:heavy_check_mark: ;
-:heavy_check_mark: ;
-:heavy_check_mark: .
-
----
-<br/>
-
-# Plan
-
-* [](#4)
-  
----
-
-
-In this chapter you will learn how the system start.
-
-****
-**Objectives**: In this chapter, future Linux administrators will learn:
+In this chapter, future Linux administrators will learn:
 
 :heavy_check_mark: The different stages of the booting process;   
 :heavy_check_mark: How Rocky Linux supports this boot via GRUB2 and systemd;   
 :heavy_check_mark: How to protect GRUB2 from an attack;   
 :heavy_check_mark: How to manage the services;   
-:heavy_check_mark: How to access to the logs from journald.
+:heavy_check_mark: How to access the logs from journald.
+
+---
+
+## Objectives
 
 :checkered_flag: **users**
 
@@ -61,7 +47,31 @@ In this chapter you will learn how the system start.
 **Complexity**: :star: :star: :star:   
 
 **Reading time**: 20 minutes
-****
+
+---
+
+![bg opacity:.5](../assets/rocky_linux_logo.svg)
+
+<div class="plan_header">
+
+## Plan
+
+<div class="columns plan">
+<div>
+
+[The boot process](#the-boot-process)
+[Protecting the GRUB2 bootloader](#protecting-the-grub2-bootloader)
+[Systemd](#systemd)
+
+</div>
+<div>
+
+</div>
+</div>
+
+</div>
+
+---
 
 ## The boot process
 
@@ -69,11 +79,15 @@ It is important to understand the boot process of Linux in order to be able to s
 
 The boot process includes:
 
+---
+
 ### The BIOS startup
 
 The **BIOS** (Basic Input/Output System) performs the **POST** (power on self-test) to detect, test and initialize the system hardware components.
 
 It then loads the **MBR** (Master Boot Record).
+
+---
 
 ### The Master boot record (MBR)
 
@@ -81,11 +95,17 @@ The Master Boot Record is the first 512 bytes of the boot disk. The MBR discover
 
 The next 64 bytes contain the partition table of the disk.
 
+---
+
 ### The GRUB2 bootloader
 
 The default bootloader for the Rocky 8 distribution is **GRUB2** (GRand Unified Bootloader). GRUB2 replaces the old GRUB bootloader (also called GRUB legacy).
 
 The GRUB 2 configuration file is located under `/boot/grub2/grub.cfg` but this file should not be edited directly.
+
+---
+
+### The GRUB2 bootloader
 
 The GRUB2 menu configuration settings are located under `/etc/default/grub` and are used to generate the `grub.cfg` file.
 
@@ -99,25 +119,44 @@ GRUB_CMDLINE_LINUX="rd.lvm.lv=rhel/swap crashkernel=auto rd.lvm.lv=rhel/root rhg
 GRUB_DISABLE_RECOVERY="true"
 ```
 
+---
+
+### The GRUB2 bootloader
+
 If changes are made to one or more of these parameters, the `grub2-mkconfig` command must be run to regenerate the `/boot/grub2/grub.cfg` file.
 
 ```
-[root] # grub2-mkconfig –o /boot/grub2/grub.cfg
+[root] # grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
 * GRUB2 looks for the compressed kernel image (the `vmlinuz` file) in the `/boot` directory.
 * GRUB2 loads the kernel image into memory and extracts the contents of the `initramfs` image file into a temporary folder in memory using the `tmpfs` file system.
 
+---
+
 ### The kernel
 
 The kernel starts the `systemd` process with PID 1.
+
 ```
 root          1      0  0 02:10 ?        00:00:02 /usr/lib/systemd/systemd --switched-root --system --deserialize 23
 ```
 
+---
+
 ### `systemd`
 
 Systemd is the parent of all system processes. It reads the target of the `/etc/systemd/system/default.target` link (e.g., `/usr/lib/systemd/system/multi-user.target`) to determine the default target of the system. The file defines the services to be started.
+
+---
+
+### `systemd`
+
+<style scoped>
+li {
+  font-size: .8em;
+}
+</style>
 
 Systemd then places the system in the target-defined state by performing the following initialization tasks:
 
@@ -130,6 +169,8 @@ Systemd then places the system in the target-defined state by performing the fol
 7. Clean up directories in /var
 8. Start the virtual memory (swap)
 
+---
+
 ## Protecting the GRUB2 bootloader
 
 Why protect the bootloader with a password?
@@ -138,9 +179,13 @@ Why protect the bootloader with a password?
 2. Prevent access to GRUB console - If an attacker manages to use GRUB console, he can change its configuration or collect information about the system by using the `cat` command.
 3. Prevent access to insecure operating systems. If there is a dual boot on the system, an attacker can select an operating system like DOS at boot time that ignores access controls and file permissions.
 
+---
+
+## Protecting the GRUB2 bootloader
+
 To password protect the GRUB2 bootloader:
 
-* Remove `-unrestricted` from the main `CLASS=` statement in the `/etc/grub.d/10_linux` file.
+* Remove `--unrestricted` from the main `CLASS=` statement in the `/etc/grub.d/10_linux` file.
 
 * If a user has not yet been configured, use the `grub2-setpassword` command to provide a password for the root user:
 
@@ -150,14 +195,26 @@ To password protect the GRUB2 bootloader:
 
 A `/boot/grub2/user.cfg` file will be created if it was not already present. It contains the hashed password of the GRUB2.
 
-!!! Note
+---
 
-    This command only supports configurations with a single root user.
+## Protecting the GRUB2 bootloader
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+This command only supports configurations with a single root user.
+
+</div>
 
 ```
 [root]# cat /boot/grub2/user.cfg
 GRUB2_PASSWORD=grub.pbkdf2.sha512.10000.CC6F56....A21
 ```
+
+---
+
+## Protecting the GRUB2 bootloader
 
 * Recreate the configuration file with the `grub2-mkconfig` command:
 
@@ -173,12 +230,22 @@ done
 
 * Restart the server and check.
 
+---
+
+## Protecting the GRUB2 bootloader
+
 All entries defined in the GRUB menu will now require a user and password to be entered at each boot. The system will not boot a kernel without direct user intervention from the console.
 
 * When the user is requested, enter `root`;
 * When a password is requested, enter the password provided at the `grub2-setpassword` command.
 
+---
+
+## Protecting the GRUB2 bootloader
+
 To protect only the editing of GRUB menu entries and access to the console, the execution of the `grub2-setpassword` command is sufficient. There may be cases where you have good reasons for doing only that. This might be particularly true in a remote data center where entering a password each time a server is rebooted is either difficult or impossible to do.
+
+---
 
 ## Systemd
 
@@ -189,9 +256,17 @@ It is developed to:
 * remain compatible with older SysV initialization scripts,
 * provide many features, such as parallel start of system services at system startup, on-demand activation of daemons, support for snapshots, or management of dependencies between services.
 
-!!! Note
+<div class="note">
 
-    Systemd is the default initialization system since RedHat/CentOS 7.
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+Systemd is the default initialization system since RedHat/CentOS 7.
+
+</div>
+
+---
+
+## Systemd
 
 Systemd introduces the concept of systemd units.
 
@@ -199,25 +274,43 @@ Systemd introduces the concept of systemd units.
 |--------------|----------------|------------------------------------------|
 | Service unit | `.service`       | System service                           |
 | Target unit  | `.target`        | A group of systemd units                 |
-| Mount unit   | `.automount`     | An automatic mount point for file system |
+| Automount unit | `.automount`     | An automatic mount point for file system |
 
-!!! Note
+---
 
-    There are many types of units: Device unit, Mount unit, Path unit, Scope unit, Slice unit, Snapshot unit, Socket unit, Swap unit, Timer unit.
+## Systemd
+
+<div class="note">
+
+<i class="fa note-icon fa-book-open fa-pull-left fa-2x"></i>
+
+There are many types of units: Device unit, Mount unit, Path unit, Scope unit, Slice unit, Snapshot unit, Socket unit, Swap unit, Timer unit.
+
+</div>
+
+---
+
+## Systemd
 
 * Systemd supports system state snapshots and restore.
-
 * Mount points can be configured as systemd targets.
-
 * At startup, systemd creates listening sockets for all system services that support this type of activation and passes these sockets to these services as soon as they are started. This makes it possible to restart a service without losing a single message sent to it by the network during its unavailability. The corresponding socket remains accessible and all messages are queued.
 
+---
+
+## Systemd
+
 * System services that use D-BUS for their inter-process communications can be started on demand the first time they are used by a client.
-
 * Systemd stops or restarts only running services. Previous versions (before RHEL7) attempted to stop services directly without checking their current status.
-
 * System services do not inherit any context (like HOME and PATH environment variables). Each service operates in its own execution context.
 
+---
+
+## Systemd
+
 All service unit operations are subject to a default timeout of 5 minutes to prevent a malfunctioning service from freezing the system.
+
+---
 
 ### Managing system services
 
@@ -228,10 +321,21 @@ Service units end with the `.service` file extension and have a similar purpose 
 | systemctl start _name_.service            | Start a service                         |
 | systemctl stop _name_.service             | Stops a service                         |
 | systemctl restart _name_.service          | Restart a service                       |
+
+---
+
+### Managing system services
+
+| systemctl                                 | Description                             |
+|-------------------------------------------|-----------------------------------------|
 | systemctl reload _name_.service           | Reload a configuration                  |
 | systemctl status _name_.service           | Checks if a service is running          |
 | systemctl try-restart _name_.service      | Restart a service only if it is running |
 | systemctl list-units --type service --all | Display the status of all services      |
+
+---
+
+### Managing system services
 
 The `systemctl` command is also used for the `enable` or `disable` of system a service and displaying associated services:
 
@@ -239,9 +343,20 @@ The `systemctl` command is also used for the `enable` or `disable` of system a s
 |------------------------------------------|---------------------------------------------------------|
 | systemctl enable _name_.service            | Activate a service                                      |
 | systemctl disable _name_.service           | Disable a service                                       |
-| systemctl list-unit-files --type service | Lists all services and checks if they are running       |
+
+---
+
+### Managing system services
+
+| systemctl                                | Description                                             |
+|------------------------------------------|---------------------------------------------------------|
+| systemctl list-unit-files --type service | Lists all services and checks if they are enabled       |
 | systemctl list-dependencies --after      | Lists the services that start before the specified unit |
 | systemctl list-dependencies --before     | Lists the services that start after the specified unit  |
+
+---
+
+### Managing system services
 
 Examples:
 
@@ -257,6 +372,10 @@ To list all units currently loaded:
 systemctl list-units --type service
 ```
 
+---
+
+### Managing system services
+
 To list all units to check if they are activated:
 
 ```
@@ -267,6 +386,8 @@ systemctl list-unit-files --type service
 systemctl enable httpd.service
 systemctl disable bluetooth.service
 ```
+
+---
 
 ### Example of a .service file for the postfix service
 
@@ -293,6 +414,8 @@ ExecStop=/usr/sbin/postfix stop
 WantedBy=multi-user.target
 ```
 
+---
+
 ### Using system targets
 
 On Rocky8/RHEL8, the concept of run levels has been replaced by Systemd targets.
@@ -301,7 +424,15 @@ Systemd targets are represented by target units. Target units end with the `.tar
 
 For example, the `graphical.target` unit, which is used to start a graphical session, starts system services such as the **GNOME display manager** (`gdm.service`) or the **accounts service** (`accounts-daemon.service`) and also activates the `multi-user.target` unit.
 
+---
+
+### Using system targets
+
 Similarly, the `multi-user.target` unit starts other essential system services, such as **NetworkManager** (`NetworkManager.service`) or **D-Bus** (`dbus.service`) and activates another target unit named `basic.target`.
+
+---
+
+### Using system targets
 
 | Target Units      | Description                                               |
 |-------------------|-----------------------------------------------------------|
@@ -310,6 +441,8 @@ Similarly, the `multi-user.target` unit starts other essential system services, 
 | multi-user.target | Activates a multi-user system without graphical interface |
 | graphical.target  | Activates a multi-user system with graphical interface    |
 | reboot.target     | Shuts down and restarts the system                        |
+
+---
 
 #### The default target
 
@@ -325,6 +458,16 @@ This command searches for the target of the symbolic link located at `/etc/syste
 $ systemctl get-default
 graphical.target
 ```
+
+---
+
+#### The default target
+
+<style scoped>
+code {
+  font-size: 0.45em;
+}
+</style>
 
 The `systemctl` command can also provide a list of available targets:
 
@@ -352,6 +495,10 @@ sysinit.target         loaded active active System Initialization
 timers.target          loaded active active Timers
 ```
 
+---
+
+#### The default target
+
 To configure the system to use a different default target:
 
 ```
@@ -366,6 +513,10 @@ rm '/etc/systemd/system/default.target'
 ln -s '/usr/lib/systemd/system/multi-user.target' '/etc/systemd/system/default.target'
 ```
 
+---
+
+#### The default target
+
 To switch to a different target unit in the current session:
 
 ```
@@ -378,6 +529,10 @@ In `rescue mode`, the system attempts to mount all local file systems and start 
 
 On Rocky 8, the `rescue mode` is equivalent to the old `single user mode` and requires the root password.
 
+---
+
+#### The default target
+
 To change the current target and enter `rescue mode` in the current session:
 
 ```
@@ -386,13 +541,25 @@ systemctl rescue
 
 **Emergency mode** provides the most minimalist environment possible and allows the system to be repaired even in situations where the system is unable to enter rescue mode. In the emergency mode, the system mounts the root file system only for reading. It will not attempt to mount any other local file system, will not activate any network interface, and will start some essential services.
 
+---
+
+#### The default target
+
 To change the current target and enter emergency mode in the current session:
 
 ```
 systemctl emergency
 ```
 
+---
+
 #### Shutdown, suspension and hibernation
+
+<style scoped>
+table {
+  font-size: .8em;
+}
+</style>
 
 The `systemctl` command replaces a number of power management commands used in previous versions:
 
@@ -405,6 +572,8 @@ The `systemctl` command replaces a number of power management commands used in p
 | `pm-hibernate`      | `systemctl hibernate`    |Hibernates the system.  |
 | `pm-suspend-hybrid` | `systemctl hybrid-sleep` |Hibernates and suspends the system.|
 
+---
+
 ### The `journald` process
 
 Log files can, in addition to `rsyslogd`, also be managed by the `journald` daemon which is a component of `systemd`.
@@ -412,6 +581,8 @@ Log files can, in addition to `rsyslogd`, also be managed by the `journald` daem
 The `journald` daemon captures Syslog messages, kernel log messages, messages from the initial RAM disk and from the start of boot, as well as messages written to the standard output and the standard error output of all services, then indexes them and makes them available to the user.
 
 The format of the native log file, which is a structured and indexed binary file, improves searches and allows for faster operation, it also stores metadata information, such as timestamps or user IDs.
+
+---
 
 ### `journalctl` command
 
@@ -421,12 +592,18 @@ The `journalctl` command displays the log files.
 journalctl
 ```
 
+---
+
+### `journalctl` command
+
 The command lists all log files generated on the system. The structure of this output is similar to that used in `/var/log/messages/` but it offers some improvements:
 
 * the priority of entries is marked visually;
 * timestamps are converted to the local time zone of your system;
 * all logged data is displayed, including rotating logs;
 * the beginning of a start is marked with a special line.
+
+---
 
 #### Using continuous display
 
@@ -438,6 +615,8 @@ journalctl -f
 
 This command returns a list of the ten most recent log lines. The journalctl utility then continues to run and waits for new changes to occur before displaying them immediately.
 
+---
+
 #### Filtering messages
 
 It is possible to use different filtering methods to extract information that fits different needs. Log messages are often used to track erroneous behavior on the system. To view entries with a selected or higher priority:
@@ -445,6 +624,10 @@ It is possible to use different filtering methods to extract information that fi
 ```
 journalctl -p priority
 ```
+
+---
+
+#### Filtering messages
 
 You must replace priority with one of the following keywords (or a number):
 
@@ -458,23 +641,15 @@ You must replace priority with one of the following keywords (or a number):
 * and emerg (0).
 
 ---
-#
 
-<div class="columns">
-<div>
-
-
-
-</div>
-<div>
-<br/>
-<br/>
-<br/>
 <br/>
 <br/>
 <br/>
 
-[Next Chapter](./11-tasks.html)
+# Questions ?
 
-</div>
-</div>
+<br/>
+<br/>
+<br/>
+
+<i class="button">[Next Chapter](./11-tasks.html)</i>

@@ -70,7 +70,7 @@ Ansible centralizes and automates administration tasks. It is:
 
 ## Generalities 3/3
 
-Ansible can manage differents OS, network equipments, and even containers!
+Ansible can manage different OSes, network equipment, and even containers!
 
 * Linux,
 * Windows,
@@ -494,6 +494,14 @@ Enter passphrase (empty for no passphrase):
 Enter same passphrase again:
 Your identification has been saved in /home/ansible/.ssh/id_rsa.
 Your public key has been saved in /home/ansible/.ssh/id_rsa.pub.
+```
+
+---
+# Creating an SSH key
+
+The command also displays the fingerprint of the key:
+
+```bash
 The key fingerprint is:
 SHA256:Oa1d2hYzzdO0e/K10XPad25TA1nrSVRPIuS4fnmKr9g ansible@localhost.localdomain
 The key's randomart image is:
@@ -771,7 +779,7 @@ Learn more about yaml at [https://docs.ansible.com/ansible/latest/reference_appe
 ---
 # Playbooks
 
-Syntaxe:
+Syntax:
 ```
 ansible-playbook <file.yml> ... [options]
 ```

@@ -291,10 +291,12 @@ Feel free to add questions to your presentations. You can add them at the end of
 
 :heavy_check_mark: An operating system is a set of programs for managing the available resources of a computer:
 
-[ ] True
-[ ] False
+- <input type="checkbox" onclick="this.blur()"> True
+- <input type="checkbox" onclick="this.blur()"> False
 
 ```
+
+The boxes can be ticked during the presentation; `this.blur()` gives the keyboard back to the slides. *Marp* does not know the `[ ]` syntax.
 
 ## A few final recommendations
 

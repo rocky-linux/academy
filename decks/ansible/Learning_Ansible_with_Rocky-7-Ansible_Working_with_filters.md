@@ -241,7 +241,7 @@ A character string can be transformed into upper or lower case:
   debug:
     var: whatever | lower
 
-- name: Upercase a string of characters
+- name: Uppercase a string of characters
   debug:
     var: whatever | upper
 ```
@@ -254,7 +254,7 @@ ok: [localhost] => {
     "whatever | lower": "it's false!"
 }
 
-TASK [Upercase a string of characters] *****************************************************
+TASK [Uppercase a string of characters] *****************************************************
 ok: [localhost] => {
     "whatever | upper": "IT'S FALSE!"
 }

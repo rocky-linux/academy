@@ -60,6 +60,10 @@ antoine
 steven
 ```
 
+---
+
+## `uniq` command
+
 ### <i class="fa-solid fa-note fa-sticky-note"> Note</i>
 
 `uniq` requires the input file to be sorted before running because it only compares consecutive lines.

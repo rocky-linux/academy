@@ -251,7 +251,12 @@ TASK [alemorvan.patchmanagement : sample task before the update process] *******
 ok: [192.168.1.11] => {
     "msg": "This is a sample tasks, feel free to add your own test task"
 }
+```
 
+</div>
+<div>
+
+```bash
 TASK [alemorvan.patchmanagement : MAIN | We can now patch] **********************************************
 included: /home/ansible/.ansible/roles/alemorvan.patchmanagement/tasks/patch.yml for 192.168.1.11
 
@@ -271,6 +276,13 @@ ok: [192.168.1.11]
 ```
 
 </div>
+</div>
+
+---
+
+The end of the output:
+
+<div class="columns">
 <div>
 
 ```bash
@@ -280,7 +292,7 @@ skipping: [192.168.1.11]
 TASK [alemorvan.patchmanagement : RHEL CENTOS | Update rpm package with yum] ****************************
 ok: [192.168.1.11]
 
-TASK [alemorvan.patchmanagement : PATCH | Inlude tasks for Debian & Ubuntu tasks] ***********************
+TASK [alemorvan.patchmanagement : PATCH | Include tasks for Debian & Ubuntu tasks] ***********************
 skipping: [192.168.1.11]
 
 TASK [alemorvan.patchmanagement : MAIN | We can now reboot] *********************************************
@@ -291,7 +303,12 @@ ok: [192.168.1.11]
 
 TASK [alemorvan.patchmanagement : REBOOT | Ensure we are not in rescue mode] ****************************
 ok: [192.168.1.11]
+```
 
+</div>
+<div>
+
+```bash
 ...
 
 TASK [alemorvan.patchmanagement : FACTS | Insert fact file] *********************************************
@@ -759,6 +776,8 @@ rocky8/rockstarcollection/
 ```
 
 You can then store your own plugins or roles inside this new collection.
+
+---
 
 # Ansible Collections
 
