@@ -812,7 +812,7 @@ The troubleshooting method should go from closest to farthest:
 <br/>
 <br/>
 
-[Next Chapter](./.html)
+[Next Chapter](./13-softwares.html)
 
 </div>
 </div>

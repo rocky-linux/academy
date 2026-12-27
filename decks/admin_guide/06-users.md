@@ -1059,7 +1059,7 @@ So, when you want to switch users, remember not to lose the `-`. Because the nec
 <br/>
 <br/>
 
-[Next Chapter](./.html)
+[Next Chapter](./07-file-systems.html)
 
 </div>
 </div>

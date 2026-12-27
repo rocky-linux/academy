@@ -36,6 +36,8 @@ footer: '**Rocky Linux Academy > DECK TITLE > SUBTITLE**'
 
 In the style tag, we take care to incorporate the css of the Rocky theme. This same theme takes care of including the necessary style sheets and fonts.
 
+It is a dark theme, shared with the training videos (`tools/videos/theme.css`). The logo, the link to the menu, the footer text and the page number are displayed on one line at the bottom of the slide. Pictures are placed on a white plate, so a transparent background is not a problem. A picture inserted with an `opacity` (`![w:200 opacity:50%](./images/user.png)`) is treated as a decorative illustration and is not displayed: do not use `opacity` for diagrams and screenshots.
+
 The header and footer tags have to be customized. The header contains a link to the top menu, allowing our users to return to the menu from any slide and easily navigate through our presentations.
 
 ## Creating the first page
@@ -242,41 +244,7 @@ code {
 
 ## Admonitions
 
-To represent admonitions in the documentation, corresponding CSS classes (notes,info,tip,...) were created in the file `rocky-theme.css`. In particular, a common part was created for all admonitions:
-
-```css
-.note,
-.abstract,
-.info,
-.tip,
-.question,
-.warning,
-.danger {
-  border-radius: 0.5em;
-  border-style: solid;
-  border-width: 0.1em;
-  padding: 0em 0.6em 0.6em 0.6em;
-  margin: 0.5em;
-  color: #111827;
-}
-```
-
-And a custom part for each admonition that sets the background and border color according to the type of admonition:
-
-```css
-.note {
-  background-color: #d9e7ff;
-  border-color: #c5dbff;
-}
-```
-
-A separate class was also created for the admonition icon to set its color:
-
-```css
-.note-icon {
-  color: #448aff;
-}
-```
+To represent admonitions in the documentation, corresponding CSS classes (notes,info,tip,...) were created in the file `rocky-theme.css`. They share the same rounded card. The background color of the card and the color of its icon (`note-icon`, `tip-icon`,...) depend on the type of admonition: green for `note`, `abstract`, `info`, `tip` and `question`, amber for `warning`, red for `danger`.
 
 ### Conversion of admonition
 

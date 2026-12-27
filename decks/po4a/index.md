@@ -1,6 +1,8 @@
 ---
 marp: true
 theme: gaia
+style: |
+  @import url('../assets/css/rocky-theme.css');
 _class: lead
 paginate: false
 markdown.marp.enableHtml: true

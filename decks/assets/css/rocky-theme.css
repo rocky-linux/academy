@@ -1,356 +1,206 @@
 /* @theme rocky-theme */
+/* Dark theme of the decks: same palette, fonts and shapes as the training videos (tools/videos/theme.css). */
 
 @import url('fontawesome.css');
 @import url('solid.css');
 @import url('brands.css');
 @import url('regular.css');
 
-/* CSS HEX */
-/* --mint: #10b981; */
-/* --rojo: #dc2626; */
-/* --rose-bonbon: #ec4899; */
-/* --uranian-blue: #bfdbfe; */
-/* --marian-blue: #1e3a8a; */
-/* --lemon-chiffon: #fef3c7; */
-/* --wine: #783546; */
-/* --rose-taupe: #935d6b; */
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../webfonts/RedHatDisplay.woff2") format("woff2");
+  font-weight: 300 900;
+}
+@font-face {
+  font-family: "Red Hat Mono";
+  src: url("../webfonts/RedHatMono.woff2") format("woff2");
+  font-weight: 300 700;
+}
 
 :root {
-  --section-bg: #fef3c7;
-  --text-color: #374151;
-  --title-deck: #dc2626;
-  --title-h2-line: #DC2626;
-  --title-h3: #DA7635;
-  --title-h4: #D97706;
-  --title-h5: #DC2626;
-  --title-h6: #0284C7;
-  --highlight-color: #1e3a8a;
-  --primary-decoration: #bfdbfe;
-  --secondary-decoration: #783546;
-  --icon-one: #bfdbfe;
+  --ink: #06120e;
+  --rock: #143026;
+  --rock-hot: #0c4a37;
+  --green: #10b981;
+  --mint: #5fe0b4;
+  --amber: #f5b83d;
+  --coral: #ff8f80;
+  --snow: #f0f8f4;
+  --moss: #a9c2b7;
+  --line: #2c4a3e;
+  /* The two ridges of the video backdrop */
+  --ridges: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cpath fill='%230b2119' d='M620 1080 1300 400l200 200 200-200 220 220v460z'/%3E%3Cpath fill='%23081a14' d='M0 860l160-160 380 380h280l340-340 200 200 260-260 300 300v100H0z'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4'%3E%3Cpath d='M3 13l6 6L21 6'/%3E%3C/svg%3E");
 }
 
-.icon-one { color: var(--icon-one); }
-
-section {
-  background-color: var(--section-bg) !important;
-  color: var(--text-color);
-  padding-top: 80px !important;
-}
-header {
-  display: grid;
-  grid-template-columns: 1fr max-content;
-  background-color: #10b981;
-  align-content: right;
-  font-size: 1em;
-  padding: 20px;
-  color: #fff;
-}
-header a {
-  box-shadow: inset 0 0 0 0 var(--section-bg);
-  color: var(--section-bg) !important;
-  margin: 0 -.25rem;
-  padding: 0 .25rem;
-  transition: color .3s ease-in-out, box-shadow .3s ease-in-out;
-}
-header a:hover {
-  box-shadow: inset 170px 0 0 0 var(--section-bg);
-  color: var(--text-color) !important;
-  text-decoration: none;
-}
-footer {
-  display: grid;
-  grid-template-columns: 1fr max-content;
-  background-color: #10b981;
-  color: #fff !important;
-  text-align: left;
-}
-
-kbd {
-    background-color: #fafafa;
-    border: .05rem solid #0000008a;
-    border-radius: .12rem;
-    box-shadow: .08rem .08rem #0000008a;
-    color: #000000de;
-    display: inline-block;
-    font-size: .75em;
-    padding: 0 .6666666667em;
-    vertical-align: text-top;
-    word-break: break-word;
-}
-p {
-  margin-top: .5em !important;
-}
-/* Styles for unordered lists */
-ul {
-  color: #10b981;
-  list-style: none;
-}
-ul li {
-  color: #085c40;
-}/* Style for nested entry */
-ul li li {
-  color: #0c9467;
-}
-ul li li li {
-  color: #0b815a;
-}
-/* Style for list bullets */
-ul li:before {
-    color: #00b0ff;
-    float: left;
-    margin: 0 0 0 -1em;
-    width: 1em;
-    content: '\2022';
-}
-ul li li:before {
-    color: #ff9100;
-    float: left;
-    margin: 0 0 0 -1em;
-    width: 1em;
-    content: '\2022';
-}
-ul li li li:before {
-    color: #64dd17;
-    float: left;
-    margin: 0 0 0 -1em;
-    width: 1em;
-    content: '\2022';
-}
-/* Style for ordered lists */
-ol {
-   list-style: none;
-   counter-reset: item;
-}
-ol li {
-   counter-increment: item;
-   margin-bottom: 0.1em;
-}
-ol li:before {
-   margin-right: 0.4em;
-   content: counter(item);
-   background: var(--highlight-color);
-   border-radius: 0.5rem;
-   color: white;
-   width: 1.2em;
-   text-align: center;
-   display: inline-block;
- }
-/* Styling page number */
-section::after {
-  font-weight: bold;
-  color: var(--section-bg);
-}
-/* a { */
-/*   text-decoration: dotted; */
-/*   color: grey !important; */
-/* } */
-/**/
-/* a:hover { */
-/*   text-decoration-line: underline; */
-/* } */
-a {
-  text-decoration: none;
-}
-h1 {
-  font-family: helvetica;
-/*   text-transform: uppercase; */
-  text-align: center;
-  color: #fefefe;
-  text-shadow: #e7e7e7 3px 5px 0,
-               #999 4px 6px 3px,
-               #ccc 8px 11px 10px;
-}
-h2 {
-  font-size: 1em;
-  font-weight: 700;
+/* Marp prefixes the rules of its own theme with the id of the deck, but not those of an imported file.
+   "#deck" matches nothing: it only lends its weight, so that these rules win over the Marp theme
+   and still lose to the "style scoped" blocks of the slides. PDF export has no such id, there these rules
+   win over everything: never set here the font size of "code", "table", "li" or "ol", the slides do it. */
+html:is(#deck, *) body svg foreignObject section {
+  padding: 46px 72px 76px !important;
+  background: var(--ridges) 0 0 / 100% 100%, radial-gradient(1000px 667px at 72% 8%, #0e2b21, transparent 75%), var(--ink) !important;
+  color: var(--snow);
+  font: 500 34px/1.35 "Red Hat Display", sans-serif;
   letter-spacing: 0;
-  line-height: 1.5em;
-  padding-bottom: 15px;
-  position: relative;
-  color: var(--title-deck);
-}
-h3 {
-  display: flex;
-  flex-direction: row;
-  color: var(--title-h5);
-}
-h3::before, h3::after {
-  content: "";
-  flex: 1 1;
-  border-bottom: 1px solid;
-  margin: 0.3em;
-  color: var(--title-deck);
-}
-h4 {
-  display: flex;
-  flex-direction: row;
-  color: var(--title-h6);
-}
-h4::before {
-  content: "";
-  flex: 1 1;
-  border-bottom: 1px solid;
-  margin: 0.3em;
-}
 
-/* h6 { */
-/*   display: flex; */
-/*   flex-direction: row; */
-/*   color: var(--title-h6); */
-/* } */
-/* h6::before { */
-/*   content: ""; */
-/*   flex: 1 1; */
-/*   border-bottom: 1px solid; */
-/*   margin: 0.3em; */
-/* } */
-/* Custom styles for intro and plan */
-.intro h2 {
-  color: teal;
-}
-.intro h2::before {
-  display: none;
-}
-.intro h2::after {
-  display: none;
-}
-.plan_header h2::before {
-  display: none;
-}
-.plan_header h2::after {
-  display: none;
-}
-/* Style for the plan section menu */
-.plan {
-  background-color: #fefbf2;
-  font-size: .9em;
-  border-radius: .5em;
-  height: 65%;
-  padding: 1em;
-}
-.plan a {
-  color: var(--highlight-color);
-}
-.plan a::before {
-  content: '';
-  display: inline-block;
-  width: 25px;
-  height: 25px;
-  -moz-border-radius: 7.5px;
-  -webkit-border-radius: 7.5px;
-  border-radius: 50%;
-  background-color: #69b6d5;
-  margin-right: 0.5em;
-}
-.plan a:hover::before {
-  background-color: red;
-}
-.plan_header {
-  background-color: #10b981;
-  border-radius: .4em;
-  text-align: center;
-  margin-bottom: .2em;
-}
-.plan_header h2 {
-  color: var(--section-bg);
-}
+  /* Marp splits a slide with a background picture into layers: the text layer has to stay transparent */
+  &[data-marpit-advanced-background] { padding: 0 !important; }
+  &[data-marpit-advanced-background="content"] { padding: 46px 72px 76px !important; }
+  &:is([data-marpit-advanced-background="content"], [data-marpit-advanced-background="pseudo"]) { background: transparent !important; }
 
-/* Button for chapters */
-.button a {
-  background-color: #fdf6e2;
-  padding: 0em 0.6em 0em 0.6em;
-  text-decoration: none;
-  color: #6b7280;
-  border: 2px solid #6b7280;
-  border-radius: .6rem;
-  text-decoration: none;
-  float: right;
+  /* ---------- Logo, link to the menu, deck title and page number, on one line at the bottom ---------- */
+  & header, & footer, &::after {
+    top: auto; bottom: 22px; height: 32px; padding: 0;
+    background: none; color: var(--moss);
+    font-size: 18px; font-weight: 500; line-height: 32px;
+  }
+  & header { left: 72px; right: 170px; display: flex; justify-content: space-between; }
+  & header img { width: auto !important; height: 30px; }
+  & header a { color: var(--moss); }
+  & header a:hover { color: var(--mint); }
+  & footer { left: 254px; right: auto; padding-left: 20px; }
+  & footer::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; border-left: 2px solid var(--line); }
+  & footer strong { font-weight: inherit; }
+  & header:not(:has(img)) { justify-content: end; right: 72px; }
+  & header:not(:has(img)) ~ footer { left: 72px; padding: 0; }
+  & header:not(:has(img)) ~ footer::before { content: none; }
+  &::after { right: 72px; content: attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total); font-variant-numeric: tabular-nums; }
+
+  /* ---------- Titles ---------- */
+  & :is(h1, h2, h3, h4, h5, h6, marp-h1, marp-h2, marp-h3, marp-h4, marp-h5, marp-h6) {
+    margin: .5em 0 0; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; text-align: left; text-wrap: balance;
+  }
+  & :is(h1, marp-h1) { font-size: 54px; font-weight: 800; letter-spacing: -.02em; }
+  & :is(h2, marp-h2) { font-size: 44px; font-weight: 800; letter-spacing: -.02em; margin-bottom: .4em; }
+  & :is(h3, marp-h3) { font-size: 36px; color: var(--mint); }
+  & :is(h4, marp-h4) { font-size: 32px; }
+  & :is(h5, marp-h5) { font-size: 28px; color: var(--mint); }
+  & :is(h6, marp-h6) { font-size: 26px; color: var(--moss); }
+  & > header:first-child + * { margin-top: 0; }
+  /* The heading that opens a slide is its title, whatever its level */
+  & > header:first-child + :is(h3, h4, h5, h6, marp-h3, marp-h4, marp-h5, marp-h6) { font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
+  & :is(h1, h2, h3, h4, h5, h6) strong { color: var(--amber); }
+  & :is(h1, h2, h3, h4, h5, h6) > i { color: var(--green); }
+
+  /* ---------- Text ---------- */
+  & p { margin: .5em 0 0; }
+  & strong { font-weight: 800; }
+  & a { color: var(--mint); text-decoration: underline 1px; text-underline-offset: .2em; }
+  & mark { color: var(--amber); }
+  & font[color="blue"] { color: #8fd3e8; }
+  & code { padding: 0; margin: 0; background: none; color: var(--mint); font-family: "Red Hat Mono", monospace; }
+  /* Many slides shrink "code" to fit a long block: the words of the text keep their size */
+  & :is(p, li, h1, h2, h3, h4, h5, h6) > code { font-size: .9em !important; }
+  & kbd {
+    display: inline-block; padding: 0 .5em; border: 1px solid #3f6656; border-bottom-width: 3px; border-radius: .3em;
+    background: var(--rock); color: var(--snow); font: 600 .8em/1.4 "Red Hat Mono", monospace;
+  }
+  & blockquote { margin: .7em 0 0; padding: .6em .9em; border-radius: 18px; background: var(--rock); color: #d3e6dd; }
+  & blockquote::before, & blockquote::after { content: none; }
+
+  /* ---------- Lists: the diamond of the video timelines ---------- */
+  & :is(ul, ol) { margin: .5em 0 0; padding-left: 1.2em; }
+  & ul { list-style: none; }
+  & ul > li { position: relative; }
+  & ul > li::before {
+    content: ""; position: absolute; left: -.95em; top: .5em; width: .36em; height: .36em;
+    background: var(--green); transform: rotate(45deg);
+  }
+  & li li { color: #d3e6dd; }
+  & ul ul > li::before { background: none; box-shadow: inset 0 0 0 2px var(--green); }
+  & li::marker { color: var(--green); font-weight: 800; }
+
+  /* ---------- Tables ---------- */
+  & table { margin-top: .6em; }
+  & table :is(th, td) { padding: .3em .9em .3em 0; border: solid #24443a; border-width: 2px 0 0; background: none; text-align: left; }
+  & table thead th { border: 0; background: none; color: var(--mint); font-weight: 700; }
+  & table tbody > tr:nth-child(odd) :is(th, td) { background: none; }
+
+  /* ---------- Code blocks: a terminal window ---------- */
+  & :is(pre, marp-pre) {
+    margin: .5em 0 0; padding-top: 24px; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 35px;
+    background:
+      radial-gradient(circle at 20px 12px, var(--green) 5px, transparent 6px),
+      radial-gradient(circle at 38px 12px, var(--line) 5px, transparent 6px),
+      radial-gradient(circle at 56px 12px, var(--line) 5px, transparent 6px),
+      linear-gradient(#0d211a 24px, #020806 24px);
+  }
+  & :is(pre, marp-pre) code { padding: .5em .9em .6em; background: none; color: var(--snow); line-height: 1.3; }
+  & .hljs { background: none; color: var(--snow); }
+  & :is(.hljs-comment, .hljs-quote, .hljs-meta) { color: var(--moss); font-style: normal; }
+  & :is(.hljs-keyword, .hljs-selector-tag, .hljs-type, .hljs-built_in, .hljs-name, .hljs-tag, .hljs-section, .hljs-title) { color: var(--mint); }
+  & :is(.hljs-attr, .hljs-attribute, .hljs-bullet, .hljs-symbol, .hljs-params) { color: #8fd3e8; }
+  & :is(.hljs-string, .hljs-regexp, .hljs-link, .hljs-code) { color: #f7d58c; }
+  & :is(.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable, .hljs-subst, .hljs-selector-class, .hljs-selector-id) { color: var(--amber); }
+  & .hljs-addition { background: #123d2c; }
+  & .hljs-deletion { background: #4a1a15; }
+
+  /* ---------- Pictures: on a light plate, except the Rocky logo ---------- */
+  & img:not(.emoji, [data-marp-twemoji], [src*="rocky_"]) {
+    box-sizing: border-box; max-width: 100%; max-height: 500px; padding: 14px; object-fit: contain;
+    border-radius: 16px; background: #fff;
+  }
+  /* Clip art, always inserted with "opacity" in the decks: not displayed */
+  & img:is([style*="opacity"], [src$="/user-commands.png"], [src$="/unix-logo.svg"], [src$="/arch_design.png"]) { display: none; }
+  & img[alt~="center"] { display: block; margin: 0 auto; }
+  /* The check mark emoji is dark grey */
+  & img[data-marp-twemoji][alt^="✔"] { background: var(--green); -webkit-mask: var(--check) center / contain no-repeat; mask: var(--check) center / contain no-repeat; object-position: -99em; }
+
+  /* ---------- Icons ---------- */
+  & i { font-style: normal; }
+  /* Some icons contain text: only the glyph keeps the icon font */
+  & i[class*="fa-"] { font-family: "Red Hat Display", sans-serif; }
+  & i[class*="fa-"]::before { font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands"; }
+  & .fa-border { --fa-border-color: var(--line); --fa-border-radius: 16px; }
+  & .fa-border:has(img:not([src*="rocky_"])) { border: 0; padding: 0; }
+  & p > :where(i[class*="fa-"]) { color: var(--green); }
+
+  /* ---------- Columns ---------- */
+  & :is(.columns, .columns3) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: .4em; text-align: left; }
+  & .columns3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  & :is(.columns, .columns3) > div > :first-child { margin-top: 0; }
+
+  /* ---------- Admonitions ---------- */
+  & :is(.note, .abstract, .info, .tip, .question, .warning, .danger) {
+    margin: .6em 0 0; padding: .3em .9em .8em; border-radius: 18px; background: var(--rock); color: var(--snow);
+  }
+  & :is(.tip, .question) { background: var(--rock-hot); }
+  & .warning { background: #3a2c0c; }
+  & .danger { background: #45170f; }
+  & p > :is(.note-icon, .abstract-icon, .info-icon, .tip-icon, .question-icon) { color: var(--mint); }
+  & p > .warning-icon { color: var(--amber); }
+  & p > .danger-icon { color: var(--coral); }
+
+  /* ---------- Menus and the button of the last slide ---------- */
+  & .plan { margin-top: .6em; padding: 1em 1.2em; border-radius: 18px; background: var(--rock); font-size: .9em; line-height: 1.5; }
+  & .plan a { color: var(--snow); text-decoration: none; }
+  & .plan a:hover { color: var(--mint); }
+  & .plan a::before {
+    content: ""; display: inline-block; width: .4em; height: .4em; margin: 0 .8em .12em .1em;
+    background: var(--green); transform: rotate(45deg);
+  }
+  & .plan a:hover::before { background: var(--amber); }
+  & .plan i + a::before { content: none; }
+  & .plan_header > h2 { margin-top: 0; }
+  & .button { float: right; }
+  & .button a { display: inline-block; padding: .3em 1em; border-radius: 14px; background: var(--green); color: var(--ink); font-weight: 700; text-decoration: none; }
+  & .button a:hover { background: var(--mint); }
+
+  /* ---------- First slide ---------- */
+  &.lead :is(p, h1, h2) { text-align: left; }
+  &.lead:not([data-marpit-advanced-background="background"], :has(.columns)) > * { max-width: 640px; }
+  &.lead > header, &.lead > footer { max-width: none !important; }
+  &.lead > :is(h1, marp-h1) { font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: -.035em; }
+  & .intro h2 { color: var(--mint); font-size: 32px; font-weight: 600; letter-spacing: 0; }
+  &.lead > p, & .intro p { color: var(--moss); font-size: 29px; }
+
+  /* The Rocky mark as a background: huge, dark and cropped on a menu, plain on a first slide */
+  & figure[style*="rocky_linux_logo"] {
+    background-position: 580px -230px !important; background-size: 900px !important; filter: opacity(.28) !important;
+  }
 }
-.button a:hover {
-  background-color: #fefbf2;
-  text-decoration: none;
+html:is(#deck, *) body svg:not(:has(.columns)) foreignObject section.lead figure[style*="rocky_linux_logo"] {
+  background-position: 768px 130px !important; background-size: 440px !important; filter: none !important;
 }
-.button {
-  float: right;
-}
-/**/
-/* .fa-solid { */
-/*   background-color: #10b981; */
-/*   border-radius: 0.2em; */
-/*   color: white; */
-/*   padding: 0.3em; */
-/* } */
-/* Styling admonitions */
-.note,
-.abstract,
-.info,
-.tip,
-.question,
-.warning,
-.danger {
-  border-radius: 0.5em;
-  border-style: solid;
-  border-width: 0.1em;
-  padding: 0em 0.6em 0.6em 0.6em;
-  margin: 0.5em;
-  color: #111827;
-}
-.note { background-color: #d9e7ff; border-color: #c5dbff; }
-.note-icon { color: #448aff; }
-
-.abstract { background-color: #e5f7ff; border-color: #b2e7ff; }
-.abstract-icon { color: #00b0ff; }
-
-.info { background-color: #e5f7fa; border-color: #b2e9f2; }
-.info-icon { color: #00b8d4; }
-
-.tip { background-color: #e5f8f6; border-color: #b2ebe4; }
-.tip-icon { color: #00bfa5; }
-
-.question { background-color: #effbe7; border-color: #d0f4b9; }
-.question-icon { color: #64dd17; }
-
-.warning { background-color: #fff4e5; border-color: #ffdeb2; }
-.warning-icon { color: #ff9100; }
-
-.danger { background-color: #ffe7ec; border-color: #ffb9c6; }
-.danger-icon { color: #ff1744; }
-
-img[alt~="center"] {
-  display: block;
-margin: 0 auto;
-}
-
-blockquote {
-  background: #ffedcc;
-  border-left: 10px solid #d1bf9d;
-  margin: 1.5em 10px;
-  padding: 0.5em 10px;
-}
-
-blockquote:before{
-  content: unset;
-}
-
-blockquote:after{
-  content: unset;
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  text-align: left;
-}
-
-.columns3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-} 
-
-.fa-twitter { color: aqua; }
-.fa-mastodon { color: purple; }
-.fa-linkedin { color: blue; }
-.fa-window-maximize { color: skyblue; }
+html:is(#deck, *) body svg:has(figure[style*="rocky_linux_logo"]) foreignObject section.lead p > img[src*="rocky_linux_logo"] { display: none; }
