@@ -33,3 +33,5 @@ Each video is driven by a Markdown scenario, see [scenario/README.md](scenario/R
 ```bash
 ./tools/videos/build.sh scenario/admin_guide/01-presentation-1-history.md
 ```
+
+To send the videos to YouTube, see [Upload to YouTube](scenario/README.md#upload-to-youtube).

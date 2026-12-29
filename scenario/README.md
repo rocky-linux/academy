@@ -24,10 +24,48 @@ The first run installs what is missing (see below). The result is in `build/vide
 | Option | Role |
 |---|---|
 | `--scene 4` | build only scene 4 (`01-presentation-1-history-scene4.mp4`), to check a change quickly |
-| `--voice am_michael` | try another voice than the one of the scenario |
+| `--voice am_michael` | use this Kokoro voice instead of the one of the scenario, or of the speech service (see below) |
 | `--jobs 2` | number of scenes filmed at the same time, about 1 GB of memory each; by default 1 to 4, according to the free memory |
 
 Voices and scenes are cached in `build/videos/cache/`: after a change, only the modified scenes are built again.
+
+## Use a speech service
+
+By default, the voice is Kokoro, on your computer. A service with the speech API of OpenAI (`/audio/speech`) can be used
+instead. Write its settings in a `.voice.env` file at the root of the repository, which Git ignores:
+
+```bash
+VOICE_API_URL=https://speech.example.com/v1
+VOICE_API_MODEL=model-name
+VOICE_API_VOICE=voice-name
+VOICE_API_CREDIT=Name of the model and of the voice, for the description
+```
+
+The key is `MISTRAL_API_KEY`, in `.env` (ignored by Git too). Environment variables take precedence over both files.
+
+* The service must return mono, 16-bit WAV sound at 24 kHz. The narration is sent to it, sentence by sentence.
+* The `voice:` and `speed:` of the scenario are then ignored. `--voice` goes back to Kokoro for one video.
+
+## Upload to YouTube
+
+```bash
+./tools/videos/upload.sh --dry-run    # show what would be sent, without connecting
+./tools/videos/upload.sh --playlist "Rocky Linux Admin Guide"    # send all the videos that are not on YouTube yet, as private
+./tools/videos/upload.sh build/videos/admin_guide/00-toc.mp4 --privacy unlisted
+```
+
+Before the first upload, in the [Google Cloud console](https://console.cloud.google.com/): enable *YouTube Data API v3*, create an
+OAuth client of type *Desktop app* and save its file as `~/.config/script-video/client_secret.json`. The first run opens
+the browser to choose the channel. The script shows its name and asks for a confirmation before sending anything.
+
+* Each video gets its title, description with chapters, English subtitles, and the *Education* category. It is declared in
+  English, not made for kids, without altered content or paid promotion.
+* `--playlist` adds the videos to the playlist with exactly this title, in the order of their names. If it does not exist, it is
+  created with the visibility given by `--privacy`. Videos sent earlier without a playlist are added too, without a new upload.
+* The API cannot change the age restriction: a new video has none, unless the channel has another default setting.
+* `~/.config/script-video/uploads.json` lists the videos already sent, they are skipped. YouTube cannot replace a video: to send
+  a new version, delete the old one on YouTube, remove its entry from this file and run the script again.
+* While the Google application is in *Testing* mode, the login expires after 7 days: the browser opens again.
 
 ## What gets installed
 
@@ -36,7 +74,7 @@ Voices and scenes are cached in `build/videos/cache/`: after a change, only the 
   [Playwright](https://playwright.dev/python/) (drives Chromium) and a static build of FFmpeg.
 * About 350 MB of downloads in `build/videos/models/`: the voice model (Apache 2.0) and the Red Hat Display font (OFL).
 
-Everything then runs on your computer: no account, no cloud service, no GPU.
+Creating a video then runs entirely on your computer: no account, no cloud service, no GPU, unless you choose a speech service.
 To start from scratch, delete `build/videos/`.
 
 ## Format of a scenario

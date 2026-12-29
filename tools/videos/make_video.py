@@ -1,23 +1,30 @@
 """Create a training video from a Markdown scenario (format: scenario/README.md).
 
 Run it through build.sh, which installs what it needs. Steps:
-1. read the scenario and speak each sentence of the narration (Kokoro);
+1. read the scenario and speak each sentence of the narration (Kokoro, or a speech service);
 2. turn each scene into an HTML page (theme.css) whose animations follow the narration;
 3. film each page frame by frame (Chromium), several scenes at the same time;
 4. join scenes and sound (FFmpeg), write the subtitles and the description.
 """
 import argparse
+import base64
 import hashlib
 import html
 import inspect
+import io
+import json
 import math
 import os
 import re
 import shutil
+import ssl
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 import wave
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +46,8 @@ TERMINAL_COLUMNS, TERMINAL_ROWS = 96, 14        # beyond this, the text would be
 PROMPT = re.compile(r"(?:\[[^\]]*\][#$]|[#$]|shell >) (?=\S)")
 SUBTITLE_MAX = 84                               # characters, i.e. two lines
 MAX_MINUTES = 15
+API_JOBS, API_TRIES = 4, 5                      # requests sent to a speech service at the same time, tries of each one
+MIN_CHAPTER = 10                                # seconds; YouTube ignores all the chapters if one is shorter
 
 
 class ScenarioError(Exception):
@@ -172,6 +181,104 @@ class Voice:
             assert rate == RATE
             write_wav(path, (np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes())
         return path
+
+
+# Spellings that 'pronounce:' uses for Kokoro and that the voices of a speech service say wrong -> what to send to them.
+SERVICE_SPELLINGS = ((r"\bcapital(?: capital)? eh\b", "capital A"), (r"\bcapital capital\b", "capital"), (r"\beh\b", "A"),
+                     (r"\bet-see\b", "etsy"), (r"\bswop\b", "swap"), (r"\bguh-nome\b", "GNOME"), (r"\bdell\b", "del"),
+                     (r"\bext-(\d)", r"E-X-T \1"), (r"\bS-bin\b", "ess bin"), (r"\bprock\b", "proc"), (r"\bsiss\b", "sys"),
+                     (r"\bS-S-H-D\b", "sshd"), (r"(?<!\S)/etc\b", "etsy"), (r"(?<!\S)/(?=\w)|(?<=\w)/(?=\w)", " "))
+OPTION = re.compile(r"(?<!\S)-(?=[A-Za-z]+\b(?!-))([A-Za-z]+)")           # -l is said "dash L", -aG "dash A-G"
+
+
+def service_text(text):
+    for spelling, said in SERVICE_SPELLINGS:
+        text = re.sub(spelling, said, text)
+    text = OPTION.sub(lambda option: "dash " + "-".join(option[1].upper()), text)
+    return re.sub(r"\b(1[1-9]) ([1-9]\d)\b", r"\1\2", text)              # these voices read years correctly
+
+
+def voice_settings(folder=REPO):
+    """Settings of the speech service: the environment, then .voice.env and .env (not in git); {} if there is none."""
+    values = {}
+    for name in (".env", ".voice.env"):
+        if (folder / name).is_file():
+            for line in (folder / name).read_text(encoding="utf-8").splitlines():
+                key, equal, value = line.partition("=")
+                if equal and not line.startswith("#"):
+                    values[key.strip()] = value.strip()
+    names = ("VOICE_API_URL", "VOICE_API_MODEL", "VOICE_API_VOICE", "VOICE_API_CREDIT", "MISTRAL_API_KEY")
+    settings = {name: os.environ.get(name) or values.get(name, "") for name in names}
+    if not settings["VOICE_API_URL"]:
+        return {}
+    missing = [name for name in names if not settings[name] and name != "VOICE_API_CREDIT"]
+    if missing:
+        raise ScenarioError(f"VOICE_API_URL is set, but not {', '.join(missing)}")
+    return settings
+
+
+class ApiVoice:
+    """sentence -> WAV file, kept in the cache, spoken by a service with the speech API of OpenAI."""
+
+    def __init__(self, settings):
+        self.url, self.model = settings["VOICE_API_URL"].rstrip("/"), settings["VOICE_API_MODEL"]
+        self.name, self.key = settings["VOICE_API_VOICE"], settings["MISTRAL_API_KEY"]
+        self.credit = settings["VOICE_API_CREDIT"] or f"{self.model}, voice {self.name}"
+
+    def path(self, text):
+        text = service_text(text)
+        return CACHE / f"{digest('speech-api', self.model, self.name, text)}.wav"
+
+    def __call__(self, text):
+        path = self.path(text)
+        if not path.exists():
+            write_wav(path, trim(speech_frames(self.request(service_text(text)))))
+        return path
+
+    def request(self, text):
+        # Some private authorities lack an extension that Python 3.13 requires: only this check of form is lifted, the
+        # certificate and the host name are still verified.
+        context = ssl.create_default_context()
+        context.verify_flags &= ~ssl.VERIFY_X509_STRICT
+        body = {"model": self.model, "input": text, "voice": self.name, "response_format": "wav"}
+        request = urllib.request.Request(self.url + "/audio/speech", json.dumps(body).encode(), {
+            "Authorization": f"Bearer {self.key}", "Content-Type": "application/json"})
+        for attempt in range(1, API_TRIES + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=90, context=context) as answer:
+                    return answer.read()
+            except urllib.error.HTTPError as error:
+                problem = f"HTTP {error.code}: {error.read()[:200].decode(errors='replace')}"
+                if error.code != 429 and error.code < 500:
+                    break
+            except OSError as error:
+                problem = str(error)
+            if attempt < API_TRIES:
+                time.sleep(2 ** attempt)
+        raise ScenarioError(f"the speech service failed: {problem}")
+
+
+def speech_frames(sound):
+    """Samples of the answer of a speech service: a WAV file, or JSON that contains one in base64."""
+    if sound[:1] == b"{":
+        sound = base64.b64decode(json.loads(sound).get("audio_data", ""))
+    if sound[:4] != b"RIFF":
+        raise ScenarioError("the speech service did not return a WAV file")
+    with wave.open(io.BytesIO(sound)) as wav:
+        if (wav.getnchannels(), wav.getsampwidth(), wav.getframerate()) != (1, 2, RATE):
+            raise ScenarioError(f"the speech service must return mono, 16-bit sound at {RATE} Hz")
+        return wav.readframes(wav.getnframes())         # stops at the end of the data, even if the header announces more
+
+
+def trim(frames, level=200, margin=0.05):
+    """Remove the silence before and after the voice: the pauses are those of speak()."""
+    import numpy as np
+
+    loud = np.flatnonzero(np.abs(np.frombuffer(frames, "<i2").astype(int)) > level)
+    if not len(loud):
+        raise ScenarioError("the speech service returned a silent sound")
+    keep = round(margin * RATE)
+    return frames[2 * max(0, loud[0] - keep):2 * (loud[-1] + 1 + keep)]
 
 
 def write_wav(path, frames):
@@ -410,13 +517,14 @@ def two_lines(text):
 
 
 def description(header, scenes, voice):
-    chapters, offset = [], 0.0
+    chapters, offset, last = [], 0.0, -MIN_CHAPTER
     for scene in scenes:
-        if "chapter" in scene["options"]:
+        if "chapter" in scene["options"] and int(offset) - last >= MIN_CHAPTER:
+            last = int(offset)
             chapters.append(f"{int(offset) // 60}:{int(offset) % 60:02} {scene['options']['chapter']}")
         offset += scene["duration"]
     return "\n".join([header["title"], header["course"], "", "Chapters:", *chapters, "",
-                      f"The narration is spoken by a synthetic voice: Kokoro-82M, voice {voice} (Apache 2.0).",
+                      f"The narration is spoken by a synthetic voice: {voice}.",
                       "Made with the Rocky Linux Academy: https://github.com/rocky-linux/academy", ""])
 
 
@@ -453,8 +561,17 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
 
     print(f"==> Voice: {len(chosen)} scene(s)", flush=True)
-    name = arguments.voice or header.get("voice", "af_heart")
-    voice = Voice(name, float(header.get("speed", 1)))
+    settings = {} if arguments.voice else voice_settings()
+    if settings:
+        voice = ApiVoice(settings)
+        credit = voice.credit
+        texts = {pronounce(sentence, header) for scene in chosen for paragraph in scene["narration"]
+                 for sentence in sentences(paragraph)}
+        with ThreadPoolExecutor(API_JOBS) as pool:
+            list(pool.map(voice, texts))                # fills the cache
+    else:
+        name = arguments.voice or header.get("voice", "af_heart")
+        voice, credit = Voice(name, float(header.get("speed", 1))), f"Kokoro-82M, voice {name} (Apache 2.0)"
     for scene in chosen:
         speak(scene, voice, header)
     del voice                                       # frees the memory of the voice model
@@ -470,7 +587,7 @@ def main():
     assemble(clips, chosen, target)
     target.with_suffix(".srt").write_text(subtitles(chosen), encoding="utf-8")
     if not suffix:
-        target.with_suffix(".txt").write_text(description(header, scenes, name), encoding="utf-8")
+        target.with_suffix(".txt").write_text(description(header, scenes, credit), encoding="utf-8")
     print(f"==> Done: {target.relative_to(REPO)} ({int(total) // 60}:{int(total) % 60:02})")
 
 

@@ -1,3 +1,6 @@
 # Generated videos, voice models and Python environment (tools/videos/build.sh)
 /build/
 __pycache__/
+# Local settings and keys (voice service)
+/.env
+/.voice.env
