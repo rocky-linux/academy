@@ -205,7 +205,7 @@ kicker: Operating mode
 
 - Esc | The **default** mode | `ESC` brings you back from any other mode
 
-> At this time, all keyboard typing is interpreted as commands. These are essentially commands for editing text: copy, paste, undo, and so on.
+> Here, the keyboard is used to give commands, not to write text. These are essentially commands for editing text: copy, paste, undo, and so on.
 
 - fa-keyboard | Each key is a **command** | Copy, paste, undo...
 
