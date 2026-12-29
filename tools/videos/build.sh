@@ -3,11 +3,6 @@
 #   ./tools/videos/build.sh scenario/admin_guide/01-presentation-1-history.md [--scene N] [--voice NAME] [--jobs N]
 set -euo pipefail
 
-here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-work=$(cd "$here/../.." && pwd)/build/videos
-venv=$work/venv
-models=$work/models
-
 # --- RPM packages, only if they are missing
 packages=()
 command -v python3.12 >/dev/null || packages+=(python3.12)
@@ -23,14 +18,8 @@ if ((${#packages[@]})); then
   $sudo dnf install -y "${packages[@]}"
 fi
 
-# --- Python environment, updated when requirements.txt changes
-if ! cmp -s "$here/requirements.txt" "$venv/requirements.txt"; then
-  echo "==> Preparing the Python environment"
-  mkdir -p "$work"
-  python3.12 -m venv "$venv"
-  "$venv/bin/pip" install --quiet --disable-pip-version-check -r "$here/requirements.txt"
-  cp "$here/requirements.txt" "$venv/requirements.txt"
-fi
+source "$(dirname "${BASH_SOURCE[0]}")/venv.sh"
+models=$work/models
 
 # --- Voice model and font, with their checksums
 fetch() { # file sha256 url

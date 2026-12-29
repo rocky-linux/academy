@@ -308,6 +308,6 @@ chapter: Auto-completion
 layout: end
 subtitle: Part 3: display and identification
 
-> You can now find help, stop a system, and use the history. In the next part, we will look at the commands for display and identification.
+> You now know how to get help, shut down a system, and use the history. In the next part, we will look at the commands for display and identification.
 
 > Thank you for watching!

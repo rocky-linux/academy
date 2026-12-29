@@ -204,7 +204,7 @@ chapter: The shell
 
 - 4 | **Substitutes** special characters
 
-> executes the command,
+> runs the command,
 
 - 5 | **Executes** the command
 
